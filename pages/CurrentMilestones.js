@@ -2186,6 +2186,36 @@ const mileStones = [
     progressState: '100',
     infoLabel: 'github link',
     infoUrl: 'https://github.com/vergecurrency/VergeSlim/releases/tag/v26.9.0'
+  },
+  {
+    done: true,
+    doneDate: '26th October 2026',
+    title: 'New Verge blockchain explorer launched',
+    description: 'A new Verge blockchain explorer is now available at mempool.vergecurrency.com.',
+    progress: 100,
+    progressState: '100',
+    infoLabel: 'Verge blockchain explorer',
+    infoUrl: 'https://mempool.vergecurrency.com'
+  },
+  {
+    done: true,
+    doneDate: '1st November 2026',
+    title: 'Verge network statistics site launched',
+    description: 'A new website for viewing Verge network statistics is now available at vergecurrency.network.',
+    progress: 100,
+    progressState: '100',
+    infoLabel: 'Verge network statistics',
+    infoUrl: 'https://vergecurrency.network'
+  },
+  {
+    done: true,
+    doneDate: '12th November 2026',
+    title: 'New Verge iOS wallet released',
+    description: 'The new Verge iOS wallet is now available to download from the Apple App Store.',
+    progress: 100,
+    progressState: '100',
+    infoLabel: 'Apple App Store link',
+    infoUrl: 'https://t.co/BWRevnCo0V'
   }
   // {
   //   done: true or false,
