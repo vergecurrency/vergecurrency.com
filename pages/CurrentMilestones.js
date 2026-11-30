@@ -2189,13 +2189,33 @@ const mileStones = [
   },
   {
     done: true,
+    doneDate: '16th October 2026',
+    title: 'Verge Core v26.10 released',
+    description: 'Verge Core v26.10 updates Tor from 0.4.9.12 to 0.4.9.14.',
+    progress: 100,
+    progressState: '100',
+    infoLabel: 'GitHub release notes',
+    infoUrl: 'https://github.com/vergecurrency/verge/releases/tag/v26.10'
+  },
+  {
+    done: true,
     doneDate: '26th October 2026',
     title: 'New Verge blockchain explorer launched',
-    description: 'A new Verge blockchain explorer is now available at mempool.vergecurrency.com.',
+    description: 'A new open-source Verge blockchain explorer is now available at mempool.vergecurrency.com, alongside a new Rust-based Electrum backend available in the Verge GitHub repositories.',
     progress: 100,
     progressState: '100',
     infoLabel: 'Verge blockchain explorer',
     infoUrl: 'https://mempool.vergecurrency.com'
+  },
+  {
+    done: true,
+    doneDate: '29th October 2026',
+    title: 'Verge Core v26.10.2 security release',
+    description: 'Verge Core v26.10.2 addresses three vulnerabilities disclosed by Bitcoin Core on 28th October 2026.',
+    progress: 100,
+    progressState: '100',
+    infoLabel: 'GitHub release notes',
+    infoUrl: 'https://github.com/vergecurrency/verge/releases/tag/v26.10.2'
   },
   {
     done: true,
