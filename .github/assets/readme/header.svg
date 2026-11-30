@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="350" viewBox="0 0 1120 350" role="img" aria-labelledby="title description">
+  <title id="title">vergecurrency.com</title>
+  <desc id="description">The official Verge Currency website, framed by a neon sunset and a perspective grid in the Verge GitHub retrowave style.</desc>
+  <!-- Adapted from the visual language of vergecurrency/.github profile assets. -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#16082E"/>
+      <stop offset="1" stop-color="#0D0221"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#FF2A6D"/>
+      <stop offset=".5" stop-color="#9D4EDD"/>
+      <stop offset="1" stop-color="#05D9E8"/>
+    </linearGradient>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FF9E00"/>
+      <stop offset=".5" stop-color="#FF2A6D"/>
+      <stop offset="1" stop-color="#9D4EDD"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1120" height="350" rx="18"/></clipPath>
+    <mask id="sun-stripes">
+      <circle cx="860" cy="145" r="104" fill="#FFFFFF"/>
+      <path d="M750 165H970" stroke="#000000" stroke-width="4"/>
+      <path d="M750 183H970" stroke="#000000" stroke-width="6"/>
+      <path d="M750 203H970" stroke="#000000" stroke-width="8"/>
+      <path d="M750 225H970" stroke="#000000" stroke-width="11"/>
+    </mask>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .motion { display: none; }
+    }
+  </style>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="350" fill="url(#ground)"/>
+    <circle cx="860" cy="145" r="104" fill="url(#sunset)" mask="url(#sun-stripes)"/>
+    <path d="M640 267L719 218L758 244L835 205L912 246L983 223L1057 267Z" fill="#0D0221" stroke="#9D4EDD" stroke-width="1.5"/>
+    <rect y="267" width="1120" height="83" fill="#0D0221"/>
+    <g stroke="#9D4EDD" stroke-width="1" opacity=".35">
+      <path d="M-320 350L850 267M-160 350L850 267M0 350L850 267M160 350L850 267M320 350L850 267M480 350L850 267M640 350L850 267M800 350L850 267M960 350L850 267M1120 350L850 267M1280 350L850 267M1440 350L850 267M1600 350L850 267M1760 350L850 267"/>
+    </g>
+    <g stroke="#05D9E8" stroke-width="1" opacity=".18">
+      <path d="M0 268H1120M0 277H1120M0 291H1120M0 313H1120M0 344H1120"/>
+    </g>
+    <line class="motion" x1="0" y1="267" x2="1120" y2="267" stroke="#05D9E8" opacity="0">
+      <animate attributeName="y1" values="267;350" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="267;350" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;.4;0" dur="5s" repeatCount="indefinite"/>
+    </line>
+    <text x="52" y="60" fill="#05D9E8" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">VERGE CURRENCY / OFFICIAL WEBSITE</text>
+    <text x="49" y="162" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="66" font-weight="800">vergecurrency.com</text>
+    <rect x="52" y="191" width="590" height="3" fill="url(#neon)"/>
+    <rect class="motion" x="52" y="189" width="12" height="7" rx="3" fill="#F5F3FF">
+      <animate attributeName="x" values="52;630;52" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="52" y="236" fill="#FF2A6D" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700">NEXT.JS / REACT / JAVASCRIPT / COMMUNITY</text>
+    <text x="52" y="313" fill="#ABA5C9" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">OPEN SOURCE / BUILT BY THE COMMUNITY</text>
+    <rect x="1" y="1" width="1118" height="348" rx="17" fill="none" stroke="#9D4EDD" stroke-opacity=".55"/>
+    <path d="M21 1H240" stroke="#FF2A6D" stroke-width="3"/>
+    <path d="M910 349H1100" stroke="#05D9E8" stroke-width="3"/>
+  </g>
+</svg>

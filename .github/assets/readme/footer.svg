@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="105" viewBox="0 0 1120 105" role="img" aria-labelledby="title">
+  <title id="title">Verge Currency - independent, decentralized and open source</title>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#16082E"/>
+      <stop offset="1" stop-color="#0D0221"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="105" rx="18" fill="url(#ground)"/>
+  <text x="560" y="40" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">INDEPENDENT / DECENTRALIZED / OPEN SOURCE</text>
+  <text x="560" y="75" fill="#05D9E8" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" text-anchor="middle">VERGECURRENCY.COM / COMMUNITY BUILT</text>
+  <rect x="1" y="1" width="1118" height="103" rx="17" fill="none" stroke="#9D4EDD" stroke-opacity=".55"/>
+  <path d="M21 1H240" stroke="#FF2A6D" stroke-width="3"/>
+  <path d="M910 104H1100" stroke="#05D9E8" stroke-width="3"/>
+</svg>

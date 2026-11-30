@@ -2189,6 +2189,16 @@ const mileStones = [
   },
   {
     done: true,
+    doneDate: '9th October 2026',
+    title: 'Verge Slim v26.10 released',
+    description: 'Verge Slim v26.10 updates Tor to 0.4.9.14, speeds up wallet connections, and provides more detailed live status information for Windows, Linux, and macOS.',
+    progress: 100,
+    progressState: '100',
+    infoLabel: 'GitHub release notes',
+    infoUrl: 'https://github.com/vergecurrency/VergeSlim/releases/tag/v26.10'
+  },
+  {
+    done: true,
     doneDate: '16th October 2026',
     title: 'Verge Core v26.10 released',
     description: 'Verge Core v26.10 updates Tor from 0.4.9.12 to 0.4.9.14.',
