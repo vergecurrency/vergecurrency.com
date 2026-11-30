@@ -70,6 +70,14 @@ Then run the Corepack and Yarn commands above. In PowerShell, use `yarn.cmd` ins
 
 Run these from the repository root:
 
+<picture>
+  <source media="(max-width: 760px)" srcset=".github/assets/readme/table-commands-mobile.svg">
+  <img src=".github/assets/readme/table-commands.svg" alt="Development commands; expandable text version below" width="100%">
+</picture>
+
+<details>
+<summary>Copyable commands and descriptions</summary>
+
 | Command | What it does |
 | --- | --- |
 | `yarn dev` | Starts the local development server at port 3000. |
@@ -77,6 +85,8 @@ Run these from the repository root:
 | `yarn test` | Runs the production build/export, then Sass linting. |
 | `yarn lint` | Runs ESLint across the repository **with automatic fixes**. |
 | `yarn updateLanguages` | Imports translations from POEditor when `PO_TOKEN` is set. |
+
+</details>
 
 For focused lint checks without ESLint's automatic fixes:
 
@@ -86,6 +96,14 @@ yarn sass-lint -c .sasslintrc 'styles/**/*.scss'
 ```
 
 ## project map
+
+<picture>
+  <source media="(max-width: 760px)" srcset=".github/assets/readme/table-project-map-mobile.svg">
+  <img src=".github/assets/readme/table-project-map.svg" alt="Project map; expandable text version below" width="100%">
+</picture>
+
+<details>
+<summary>Text version and directory links</summary>
 
 | Path | Purpose |
 | --- | --- |
@@ -99,9 +117,19 @@ yarn sass-lint -c .sasslintrc 'styles/**/*.scss'
 | [scripts/](scripts/) | Static export preparation. |
 | [.github/workflows/](.github/workflows/) | Build and GitHub Pages deployment automation. |
 
+</details>
+
 ## update site content
 
 Most routine updates start in one of these files:
+
+<picture>
+  <source media="(max-width: 760px)" srcset=".github/assets/readme/table-content-mobile.svg">
+  <img src=".github/assets/readme/table-content.svg" alt="Content sources; expandable text version below" width="100%">
+</picture>
+
+<details>
+<summary>Text version and source file links</summary>
 
 | Content | Source |
 | --- | --- |
@@ -110,6 +138,8 @@ Most routine updates start in one of these files:
 | Vendor listings and categories | [lists/vendors.json](lists/vendors.json) |
 | Milestones | [pages/CurrentMilestones.js](pages/CurrentMilestones.js) |
 | Homepage partners | [components/Partners.js](components/Partners.js) |
+
+</details>
 
 Keep milestones in **oldest-to-newest order** in the source array. The component reverses the list for display, so the newest announcement appears first.
 
@@ -145,6 +175,14 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUC
 
 Thanks to the developers, maintainers, designers, translators and community contributors who keep the website running.
 
+<picture>
+  <source media="(max-width: 760px)" srcset=".github/assets/readme/table-people-mobile.svg">
+  <img src=".github/assets/readme/table-people.svg" alt="Contributors; expandable text version below" width="100%">
+</picture>
+
+<details>
+<summary>Text version and contributor links</summary>
+
 | Contributor | Original role |
 | --- | --- |
 | [Stan Faas](https://github.com/StanFaas) | Main developer |
@@ -152,6 +190,8 @@ Thanks to the developers, maintainers, designers, translators and community cont
 | [Max1us](https://github.com/Max1us) | Developer / Maintainer |
 | [Waveon3](https://reddit.com/user/waveon3) | Web design |
 | [JustinVforVendetta](https://github.com/justinvforvendetta) | Developer / Maintainer |
+
+</details>
 
 See everyone who has contributed in the [contributors graph](https://github.com/vergecurrency/vergecurrency.com/graphs/contributors).
 

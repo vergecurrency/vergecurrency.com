@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="716" viewBox="0 0 1120 716" role="img" aria-labelledby="title description">
+  <title id="title">Project map</title>
+  <desc id="description">pages/: Next.js Pages Router routes and page content.. components/: Navigation, layouts, wallet lists, exchanges and other shared UI.. lists/: JSON data for wallets, exchanges, vendors, languages and team members.. locales/: Translation files, organized by language and namespace.. styles/: Global Sass, page styles and shared partials.. public/static/: Images, logos and other assets served at /static/.. static-pages/: Standalone paper-wallet and seed-phrase tools.. scripts/: Static export preparation.. .github/workflows/: Build and GitHub Pages deployment automation.. An expandable text version with links follows this image in the README.</desc>
+  <defs><clipPath id="frame"><rect width="1120" height="716" rx="12"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="716" fill="#16082E"/>
+    <text x="32" y="43" fill="#FF2A6D" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="32" dy="0">PATH</tspan></text>
+    <text x="382" y="43" fill="#FF2A6D" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="382" dy="0">PURPOSE</tspan></text>
+    <path d="M1 69H1119" stroke="#9D4EDD" stroke-opacity=".65"/>
+    <rect x="1" y="70" width="1118" height="64" fill="#170B36"/>
+    <text x="32" y="102" fill="#05D9E8" font-family="Consolas,monospace" font-size="20" font-weight="600"><tspan x="32" dy="0">pages/</tspan></text>
+    <text x="382" y="102" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="382" dy="0">Next.js Pages Router routes and page content.</tspan></text>
+    <path d="M1 134H1119" stroke="#9D4EDD" stroke-opacity=".35"/>
+    <rect x="1" y="134" width="1118" height="92" fill="#100724"/>
+    <text x="32" y="166" fill="#05D9E8" font-family="Consolas,monospace" font-size="20" font-weight="600"><tspan x="32" dy="0">components/</tspan></text>
+    <text x="382" y="166" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="382" dy="0">Navigation, layouts, wallet lists, exchanges and other shared</tspan><tspan x="382" dy="28">UI.</tspan></text>
+    <path d="M1 226H1119" stroke="#9D4EDD" stroke-opacity=".35"/>
+    <rect x="1" y="226" width="1118" height="92" fill="#170B36"/>
+    <text x="32" y="258" fill="#05D9E8" font-family="Consolas,monospace" font-size="20" font-weight="600"><tspan x="32" dy="0">lists/</tspan></text>
+    <text x="382" y="258" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="382" dy="0">JSON data for wallets, exchanges, vendors, languages and team</tspan><tspan x="382" dy="28">members.</tspan></text>
+    <path d="M1 318H1119" stroke="#9D4EDD" stroke-opacity=".35"/>
+    <rect x="1" y="318" width="1118" height="64" fill="#100724"/>
+    <text x="32" y="350" fill="#05D9E8" font-family="Consolas,monospace" font-size="20" font-weight="600"><tspan x="32" dy="0">locales/</tspan></text>
+    <text x="382" y="350" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="382" dy="0">Translation files, organized by language and namespace.</tspan></text>
+    <path d="M1 382H1119" stroke="#9D4EDD" stroke-opacity=".35"/>
+    <rect x="1" y="382" width="1118" height="64" fill="#170B36"/>
+    <text x="32" y="414" fill="#05D9E8" font-family="Consolas,monospace" font-size="20" font-weight="600"><tspan x="32" dy="0">styles/</tspan></text>
+    <text x="382" y="414" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="382" dy="0">Global Sass, page styles and shared partials.</tspan></text>
+    <path d="M1 446H1119" stroke="#9D4EDD" stroke-opacity=".35"/>
+    <rect x="1" y="446" width="1118" height="64" fill="#100724"/>
+    <text x="32" y="478" fill="#05D9E8" font-family="Consolas,monospace" font-size="20" font-weight="600"><tspan x="32" dy="0">public/static/</tspan></text>
+    <text x="382" y="478" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="382" dy="0">Images, logos and other assets served at /static/.</tspan></text>
+    <path d="M1 510H1119" stroke="#9D4EDD" stroke-opacity=".35"/>
+    <rect x="1" y="510" width="1118" height="64" fill="#170B36"/>
+    <text x="32" y="542" fill="#05D9E8" font-family="Consolas,monospace" font-size="20" font-weight="600"><tspan x="32" dy="0">static-pages/</tspan></text>
+    <text x="382" y="542" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="382" dy="0">Standalone paper-wallet and seed-phrase tools.</tspan></text>
+    <path d="M1 574H1119" stroke="#9D4EDD" stroke-opacity=".35"/>
+    <rect x="1" y="574" width="1118" height="64" fill="#100724"/>
+    <text x="32" y="606" fill="#05D9E8" font-family="Consolas,monospace" font-size="20" font-weight="600"><tspan x="32" dy="0">scripts/</tspan></text>
+    <text x="382" y="606" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="382" dy="0">Static export preparation.</tspan></text>
+    <path d="M1 638H1119" stroke="#9D4EDD" stroke-opacity=".35"/>
+    <rect x="1" y="638" width="1118" height="64" fill="#170B36"/>
+    <text x="32" y="670" fill="#05D9E8" font-family="Consolas,monospace" font-size="20" font-weight="600"><tspan x="32" dy="0">.github/workflows/</tspan></text>
+    <text x="382" y="670" fill="#F5F3FF" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400"><tspan x="382" dy="0">Build and GitHub Pages deployment automation.</tspan></text>
+    <path d="M1 702H1119" stroke="#9D4EDD" stroke-opacity=".35"/>
+    <rect x="1" y="1" width="1118" height="714" rx="11" fill="none" stroke="#9D4EDD" stroke-opacity=".65"/>
+    <path d="M16 1H392" stroke="#FF2A6D" stroke-width="3"/>
+    <path d="M784 715H1104" stroke="#05D9E8" stroke-width="3"/>
+  </g>
+</svg>
