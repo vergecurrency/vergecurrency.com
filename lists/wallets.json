@@ -69,7 +69,7 @@
 	  "url3": "https://github.com/vergecurrency/verge"
     },
     {
-      "name": "Verge Core Wallet MacOS",
+      "name": "Verge Core Wallet macOS",
       "url": "https://github.com/vergecurrency/VERGE/releases/latest",
       "classNames": "wallets--icon__apple wallets--icon__apple--tor",
       "classWhite": "wallets--icon__apple-white wallets--icon__apple--tor-white",
