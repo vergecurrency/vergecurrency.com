@@ -89,6 +89,7 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
   const pathname = usePathname();
   const { t } = useTranslation();
   const { language, changeLanguage } = useLocale();
+  const [interactive, setInteractive] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -97,6 +98,9 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
   const searchField = useRef<HTMLInputElement>(null);
   const searchButton = useRef<HTMLButtonElement>(null);
   const previousPath = useRef(pathname);
+  useEffect(() => {
+    setInteractive(true);
+  }, []);
   const results = items
     .filter(
       (item) =>
@@ -193,6 +197,7 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
             <div ref={explore} className="explore-navigation">
               <button
                 type="button"
+                disabled={!interactive}
                 aria-expanded={exploreOpen}
                 aria-controls="explore-menu"
                 onClick={() => setExploreOpen(!exploreOpen)}
@@ -225,6 +230,7 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
               className="icon-button"
               title="Search the site"
               aria-label="Search the site"
+              disabled={!interactive}
               onClick={openSearch}
             >
               <Search size={19} />
@@ -234,6 +240,7 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
               <span className="sr-only">Language</span>
               <select
                 aria-label="Language"
+                disabled={!interactive}
                 value={language}
                 onChange={(event) =>
                   void changeLanguage(event.target.value as Language)
@@ -264,6 +271,7 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
               className="icon-button mobile-toggle"
               type="button"
               aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+              disabled={!interactive}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               onClick={() => setMobileOpen(!mobileOpen)}

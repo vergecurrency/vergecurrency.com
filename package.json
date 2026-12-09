@@ -10,7 +10,7 @@
     "build": "next build && node scripts/build-static-pages.mjs",
     "start": "node scripts/serve.mjs",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "npm run typecheck && node --test tests/content.test.mjs",
+    "check": "npm run typecheck && node --test tests/content.test.mjs tests/readme.test.mjs",
     "test": "playwright test",
     "audit": "npm audit --audit-level=high",
     "lint": "biome check app components lib tests scripts",

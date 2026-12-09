@@ -1,7 +1,7 @@
 import fs from "node:fs";
 
 const markdown = fs.readFileSync("README.md", "utf8");
-const names = ["commands", "project-map", "content", "people"];
+const names = ["commands", "content", "project-map"];
 const tables = [...markdown.matchAll(/(?:^\|.+\|\r?\n){3,}/gm)].map((match) =>
   match[0]
     .trim()
@@ -52,11 +52,12 @@ function wrap(value, limit) {
   if (line) lines.push(line);
   return lines;
 }
-const text = (lines, x, y, color, mono = false, size = 19) =>
-  `<text x="${x}" y="${y}" fill="${color}" font-family="${mono ? "Consolas,monospace" : "Arial,sans-serif"}" font-size="${size}">${lines.map((line, i) => `<tspan x="${x}" dy="${i ? 28 : 0}">${xmlEscape(line)}</tspan>`).join("")}</text>`;
+const text = (lines, x, y, color, mono = false, size = 19, lineHeight = 28) =>
+  `<text x="${x}" y="${y}" fill="${color}" font-family="${mono ? "Consolas,monospace" : "Arial,sans-serif"}" font-size="${size}">${lines.map((line, i) => `<tspan x="${x}" dy="${i ? lineHeight : 0}">${xmlEscape(line)}</tspan>`).join("")}</text>`;
 for (const [index, rows] of tables.entries()) {
   for (const mobile of [false, true]) {
-    const width = mobile ? 720 : 1120;
+    const width = mobile ? 600 : 1120;
+    const lineHeight = mobile ? 40 : 28;
     const header = rows[0];
     let y = mobile ? 24 : 72;
     const body = mobile
@@ -66,23 +67,34 @@ for (const [index, rows] of tables.entries()) {
           text([header[1].toUpperCase()], 380, 43, "#ef95ce"),
         ];
     for (const [rowIndex, row] of rows.slice(1).entries()) {
-      const first = wrap(row[0], mobile ? 48 : 26);
-      const second = wrap(row[1], mobile ? 57 : 62);
+      const first = wrap(row[0], mobile ? 28 : 26);
+      const second = wrap(row[1], mobile ? 34 : 62);
       const height = mobile
-        ? 54 + (first.length + second.length) * 28
+        ? 48 + (first.length + second.length) * lineHeight
         : 32 + Math.max(first.length, second.length) * 28;
       body.push(
         `<rect x="1" y="${y}" width="${width - 2}" height="${height}" fill="${rowIndex % 2 ? "#101215" : "#171a1f"}"/>`,
       );
-      body.push(text(first, 30, y + 30, "#57e2e5", true, mobile ? 21 : 19));
+      body.push(
+        text(
+          first,
+          30,
+          y + (mobile ? 36 : 30),
+          "#57e2e5",
+          true,
+          mobile ? 30 : 19,
+          lineHeight,
+        ),
+      );
       body.push(
         text(
           second,
           mobile ? 30 : 380,
-          mobile ? y + 42 + first.length * 28 : y + 30,
+          mobile ? y + 48 + first.length * lineHeight : y + 30,
           "#edf1f5",
           false,
-          mobile ? 21 : 19,
+          mobile ? 30 : 19,
+          lineHeight,
         ),
       );
       y += height;

@@ -305,6 +305,39 @@ test("Explorer opens the blockchain explorer in a separate tab", async ({
   expect(new URL(page.url()).pathname).toBe("/");
   await explorer.close();
 });
+test("header controls wait for hydration before accepting the first click", async ({
+  page,
+}, info) => {
+  let releaseScripts: () => void = () => {};
+  const gate = new Promise<void>((resolve) => {
+    releaseScripts = resolve;
+  });
+  await page.route("**/_next/static/chunks/*.js", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  try {
+    await page.goto("/", { waitUntil: "commit" });
+    const control = page.getByRole("button", {
+      name:
+        info.project.name === "mobile" ? "Open navigation" : "Search the site",
+      exact: true,
+    });
+    await expect(control).toBeDisabled();
+    releaseScripts();
+    await control.click();
+    await expect(
+      info.project.name === "mobile"
+        ? page.getByRole("navigation", {
+            name: "Mobile navigation",
+            exact: true,
+          })
+        : page.getByRole("dialog"),
+    ).toBeVisible();
+  } finally {
+    releaseScripts();
+  }
+});
 test("information routes and slash variants remain available", async ({
   request,
 }, info) => {
