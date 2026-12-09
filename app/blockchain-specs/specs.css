@@ -171,6 +171,19 @@
   gap: 12px;
   align-items: center;
 }
+.activation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.activation-actions .button {
+  min-height: 44px;
+  padding-inline: 12px;
+  gap: 8px;
+  font-size: 14px;
+}
 .phase-arrow {
   color: var(--muted);
 }

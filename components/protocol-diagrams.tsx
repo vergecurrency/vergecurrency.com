@@ -4,6 +4,7 @@ import {
   ArrowRight,
   CheckCheck,
   Coins,
+  Droplets,
   Fingerprint,
   KeyRound,
   Layers3,
@@ -12,6 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
+import { External } from "./ui";
 
 const number = new Intl.NumberFormat("en-US");
 const schedules = {
@@ -21,6 +23,8 @@ const schedules = {
     last: "9,779,999",
     pos: "9,780,000",
     prefix: "vergeqx1",
+    explorer: "https://mempool.vergecurrency.com",
+    faucet: null,
   },
   testnet: {
     name: "Public testnet",
@@ -28,6 +32,8 @@ const schedules = {
     last: "4,999",
     pos: "5,000",
     prefix: "vergeqxtest1",
+    explorer: "https://testnet.vergecurrency.com",
+    faucet: "https://faucet.testnet.vergecurrency.com",
   },
 };
 
@@ -82,6 +88,26 @@ export function ActivationDiagram() {
             authentication.
           </p>
         </div>
+      </div>
+      <div className="activation-actions">
+        <External
+          href={schedule.explorer}
+          className="button button-outline button-small"
+          label={`${schedule.name} explorer (opens in a new tab)`}
+        >
+          <Network size={16} />
+          {network === "mainnet" ? "Mainnet explorer" : "Testnet explorer"}
+        </External>
+        {schedule.faucet && (
+          <External
+            href={schedule.faucet}
+            className="button button-primary button-small"
+            label="Public testnet faucet (opens in a new tab)"
+          >
+            <Droplets size={16} />
+            Faucet
+          </External>
+        )}
       </div>
       <p className="diagram-note">
         Configured {schedule.name.toLowerCase()} heights in the Core

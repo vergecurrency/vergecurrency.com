@@ -232,6 +232,79 @@ test("blockchain specs has its own navigation item and responsive protocol diagr
     animations: "disabled",
   });
 });
+test("consensus explorer and faucet links follow the selected network", async ({
+  page,
+  context,
+}, info) => {
+  for (const host of [
+    "mempool.vergecurrency.com",
+    "testnet.vergecurrency.com",
+    "faucet.testnet.vergecurrency.com",
+  ]) {
+    await context.route(`https://${host}/**`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "text/html",
+        body: "<title>Network resource</title>",
+      }),
+    );
+  }
+  await page.goto("/blockchain-specs/");
+  const boundary = page.locator(".activation-diagram");
+  const explorer = boundary.getByRole("link", {
+    name: /explorer \(opens in a new tab\)/,
+  });
+  const faucet = boundary.getByRole("link", {
+    name: "Public testnet faucet (opens in a new tab)",
+    exact: true,
+  });
+  await expect(explorer).toHaveAttribute(
+    "href",
+    "https://mempool.vergecurrency.com",
+  );
+  await expect(explorer).toHaveText("Mainnet explorer");
+  await expect(faucet).toHaveCount(0);
+  const openLink = async (link: typeof explorer, destination: string) => {
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    const popup = page.waitForEvent("popup");
+    await link.click();
+    const tab = await popup;
+    await expect(tab).toHaveURL(destination);
+    await tab.close();
+  };
+  await openLink(explorer, "https://mempool.vergecurrency.com/");
+  await boundary.screenshot({
+    path: `.preview/consensus-mainnet-${info.project.name}.png`,
+  });
+  await boundary
+    .getByRole("button", { name: "Public testnet", exact: true })
+    .click();
+  await expect(explorer).toHaveAttribute(
+    "href",
+    "https://testnet.vergecurrency.com",
+  );
+  await expect(explorer).toHaveText("Testnet explorer");
+  await expect(faucet).toHaveAttribute(
+    "href",
+    "https://faucet.testnet.vergecurrency.com",
+  );
+  await openLink(explorer, "https://testnet.vergecurrency.com/");
+  await openLink(faucet, "https://faucet.testnet.vergecurrency.com/");
+  await expect(
+    boundary.getByRole("button", { name: "Public testnet", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(new URL(page.url()).pathname).toBe("/blockchain-specs/");
+  await boundary.screenshot({
+    path: `.preview/consensus-testnet-${info.project.name}.png`,
+  });
+  await boundary.getByRole("button", { name: "Mainnet", exact: true }).click();
+  await expect(explorer).toHaveAttribute(
+    "href",
+    "https://mempool.vergecurrency.com",
+  );
+  await expect(faucet).toHaveCount(0);
+});
 test("retired technology page and removed team member are no longer public", async ({
   page,
 }) => {
@@ -374,6 +447,19 @@ test("key pages remain framed at narrow, tablet and wide desktop widths", async 
     for (const path of ["/", "/wallets/", "/blockchain-specs/"]) {
       await page.goto(path);
       await expect(page.locator("main h1")).toBeVisible();
+      if (path === "/blockchain-specs/") {
+        await page
+          .getByRole("button", { name: "Public testnet", exact: true })
+          .click();
+        await expect(
+          page
+            .locator(".activation-actions")
+            .getByRole("link", {
+              name: "Public testnet faucet (opens in a new tab)",
+              exact: true,
+            }),
+        ).toBeVisible();
+      }
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
