@@ -5,8 +5,8 @@
 <h1 align="center">vergecurrency.com</h1>
 
 <p align="center">
-  Source code for the official <a href="https://vergecurrency.com">Verge Currency website</a>.<br>
-  Wallets, exchanges, milestones and community resources, built with Next.js and React.
+  The official <a href="https://vergecurrency.com">Verge Currency website</a>.<br>
+  Independent by nature. Community built. Open source.
 </p>
 
 <p align="center">
@@ -17,58 +17,32 @@
 
 <p align="center">
   <a href="https://github.com/vergecurrency/vergecurrency.com/actions/workflows/build-and-deploy.yml"><img src="https://github.com/vergecurrency/vergecurrency.com/actions/workflows/build-and-deploy.yml/badge.svg" alt="GitHub Pages deployment"></a>
-  <a href=".nvmrc"><img src="https://img.shields.io/badge/Node.js-22.22.1-05D9E8?style=flat-square&amp;labelColor=16082E" alt="Node.js 22.22.1"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/Yarn-1.22.22-FF2A6D?style=flat-square&amp;labelColor=16082E" alt="Yarn Classic 1.22.22"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-9D4EDD?style=flat-square&amp;labelColor=16082E" alt="MIT license"></a>
-</p>
-
-<p align="center">
-  <a href="#start-locally">Start locally</a> / <a href="#project-map">Project map</a> / <a href="#update-site-content">Update content</a> / <a href="#translations">Translations</a> / <a href="#build-and-deployment">Deployment</a>
+  <a href=".nvmrc"><img src="https://img.shields.io/badge/Node.js-26_LTS-57E2E5?style=flat-square&amp;labelColor=101215" alt="Node.js 26 LTS"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Next.js-16_App_Router-EF95CE?style=flat-square&amp;labelColor=101215" alt="Next.js 16 App Router"></a>
+  <a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-strict-57E2E5?style=flat-square&amp;labelColor=101215" alt="Strict TypeScript"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-EF95CE?style=flat-square&amp;labelColor=101215" alt="MIT license"></a>
 </p>
 
 ## the stack
 
-The site uses **Next.js 12 Pages Router**, **React 18**, **JavaScript**, **Sass** and **i18next**. Production pages are statically exported and deployed to **GitHub Pages**.
+**Next.js 16 App Router**, **React 19**, **strict TypeScript**, **i18next**, **Lucide** and plain CSS. Exact versions are pinned in [package.json](package.json) and [package-lock.json](package-lock.json). Static exports still deploy to GitHub Pages, with no application server required in production.
+
+The charcoal, cyan and pink palette and local Space Grotesk / JetBrains Mono fonts match the retrowave theme in [Verge Core](https://github.com/vergecurrency/verge).
 
 ## start locally
 
-Install [Git](https://git-scm.com/downloads), [Node.js](https://nodejs.org/) **22.22.1** and **Yarn Classic 1.22.22**. The runtime is pinned in [.nvmrc](.nvmrc) and [package.json](package.json); dependencies are locked in [yarn.lock](yarn.lock).
+Use [Node.js 26 LTS](https://nodejs.org/), as selected by [.nvmrc](.nvmrc). The project also supports Node.js 22.12 or later.
 
 ```sh
 git clone https://github.com/vergecurrency/vergecurrency.com.git
 cd vergecurrency.com
-corepack enable
-corepack prepare yarn@1.22.22 --activate
-yarn install --frozen-lockfile
-yarn dev
+npm ci
+npm run dev
 ```
 
-Open **[localhost:3000](http://localhost:3000)** once the server is ready.
-
-<details>
-<summary>Node version managers and Windows setup</summary>
-
-On macOS or Linux, with [nvm](https://github.com/nvm-sh/nvm) installed, run these commands from the repository root:
-
-```sh
-nvm install
-nvm use
-```
-
-On Windows, install Node.js 22.22.1 directly or select it with [nvm-windows](https://github.com/coreybutler/nvm-windows):
-
-```powershell
-nvm install 22.22.1
-nvm use 22.22.1
-```
-
-Then run the Corepack and Yarn commands above. In PowerShell, use `yarn.cmd` instead of `yarn` if script execution is disabled.
-
-</details>
+Open [127.0.0.1:3000](http://127.0.0.1:3000). When that port is occupied, use `npm run dev -- --port 3001`. On Windows, use `npm.cmd` if PowerShell blocks npm's script shim.
 
 ## development commands
-
-Run these from the repository root:
 
 <picture>
   <source media="(max-width: 760px)" srcset=".github/assets/readme/table-commands-mobile.svg">
@@ -80,20 +54,19 @@ Run these from the repository root:
 
 | Command | What it does |
 | --- | --- |
-| `yarn dev` | Starts the local development server at port 3000. |
-| `yarn build` | Builds the site, exports it to `docs/` and prepares standalone static pages. |
-| `yarn test` | Runs the production build/export, then Sass linting. |
-| `yarn lint` | Runs ESLint across the repository **with automatic fixes**. |
-| `yarn updateLanguages` | Imports translations from POEditor when `PO_TOKEN` is set. |
+| `npm run dev` | Starts the local development server. |
+| `npm run build` | Exports all routes to out/ and prepares docs/ for GitHub Pages. |
+| `npm start` | Serves the production export locally. |
+| `npm run check` | Checks TypeScript and validates content, links and local assets. |
+| `npm run lint` | Checks active code with Biome without changing files. |
+| `npm test` | Runs desktop and mobile Playwright browser checks. |
+| `npm run audit` | Fails if the dependency audit reports high or critical vulnerabilities. |
 
 </details>
 
-For focused lint checks without ESLint's automatic fixes:
+Browser tests use installed Chrome on Windows. Elsewhere, run `npx playwright install chromium`, start the site, then run `npm test`. Set `PREVIEW_URL` to test another local port. Browser screenshots and reports are generated under `.preview/`, `test-results/` and `playwright-report/`.
 
-```sh
-yarn eslint pages/index.js
-yarn sass-lint -c .sasslintrc 'styles/**/*.scss'
-```
+Set `TEST_STATIC=1` to test the production export after building. Playwright starts and stops an isolated static server on port 3001 for that run.
 
 ## project map
 
@@ -107,21 +80,19 @@ yarn sass-lint -c .sasslintrc 'styles/**/*.scss'
 
 | Path | Purpose |
 | --- | --- |
-| [pages/](pages/) | Next.js Pages Router routes and page content. |
-| [components/](components/) | Navigation, layouts, wallet lists, exchanges and other shared UI. |
-| [lists/](lists/) | JSON data for wallets, exchanges, vendors, languages and team members. |
-| [locales/](locales/) | Translation files, organized by language and namespace. |
-| [styles/](styles/) | Global Sass, page styles and shared partials. |
-| [public/static/](public/static/) | Images, logos and other assets served at `/static/`. |
-| [static-pages/](static-pages/) | Standalone paper-wallet and seed-phrase tools. |
-| [scripts/](scripts/) | Static export preparation. |
-| [.github/workflows/](.github/workflows/) | Build and GitHub Pages deployment automation. |
+| [app/](app/) | App Router pages, metadata and responsive global CSS. |
+| [components/](components/) | Navigation, search, directories, timeline and shared UI. |
+| [lib/](lib/) | Typed data access, asset resolution and article sanitization. |
+| [lists/](lists/) | Wallet, exchange, vendor, milestone and team data. |
+| [content/](content/) | Preserved articles, translations and generated asset manifest. |
+| [public/](public/) | Local fonts, generated hero artwork and original brand assets. |
+| [scripts/](scripts/) | Asset preparation, static export and local preview tools. |
+| [tests/](tests/) | Content checks and desktop/mobile browser coverage. |
+| [legacy/](legacy/) | Archived previous implementation, excluded from the active application. |
 
 </details>
 
 ## update site content
-
-Most routine updates start in one of these files:
 
 <picture>
   <source media="(max-width: 760px)" srcset=".github/assets/readme/table-content-mobile.svg">
@@ -133,47 +104,62 @@ Most routine updates start in one of these files:
 
 | Content | Source |
 | --- | --- |
-| Wallet names, download links and availability | [lists/wallets.json](lists/wallets.json) |
+| Wallet names, links and availability | [lists/wallets.json](lists/wallets.json) |
 | Exchange listings | [lists/exchanges.json](lists/exchanges.json) |
 | Vendor listings and categories | [lists/vendors.json](lists/vendors.json) |
-| Milestones | [pages/CurrentMilestones.js](pages/CurrentMilestones.js) |
-| Homepage partners | [components/Partners.js](components/Partners.js) |
+| Milestones | [lists/milestones.json](lists/milestones.json) |
+| Partners and shared resources | [lib/data.ts](lib/data.ts) |
+| Article and help-page content | [content/pages.json](content/pages.json) |
 
 </details>
 
-Keep milestones in **oldest-to-newest order** in the source array. The component reverses the list for display, so the newest announcement appears first.
+Keep milestones in **oldest-to-newest order** with unique IDs. The timeline and homepage reverse them for display. Newest announcements appear first.
 
-Place logos in the appropriate folder under [public/static/img/](public/static/img/) and reference them through `/static/img/...` on the site. Check updated links and layouts locally before submitting a pull request.
+Put logos under [public/static/img/](public/static/img/). Development and production builds regenerate the case-correct asset manifest so image paths also work on case-sensitive hosts.
 
 ## translations
 
-Use language-only folder names such as `en`, `fr` and `ru` under [locales/](locales/). Follow the existing JSON namespaces and keys.
+The original English, French, Russian and Kurdish resources are retained in [content/locales/](content/locales/). The language preference is saved locally, with English fallback. Article translations are in `localizedHtml` in [content/pages.json](content/pages.json). New interface copy can be added to these resources and used through `react-i18next`.
 
-When adding a language, register its code in [lists/languages.json](lists/languages.json). Adding it there makes the language available to the site.
+Register additional languages in [components/providers.tsx](components/providers.tsx). Archived POEditor tooling is reference-only and is not part of the active build.
 
-The optional `yarn updateLanguages` command imports translations from POEditor and rewrites locale data and the supported-language list. It requires the `PO_TOKEN` environment variable; it is not needed for normal local development. Review the resulting diff before committing an import.
+## blockchain specs
+
+[app/blockchain-specs/](app/blockchain-specs/) replaces the retired Key Tech page. Its history, activation heights and protocol descriptions link to the published Core specification and README. Update those source references when consensus changes. Educational diagrams are in [components/protocol-diagrams.tsx](components/protocol-diagrams.tsx); equations are rendered server-side with KaTeX and accessible MathML. The stake controls illustrate proportional selection, not live network state or expected earnings.
 
 ## build and deployment
 
 ```sh
-yarn build
+npm ci
+npm run audit
+npm run lint
+npm run check
+npm run build
+npm start
 ```
 
-The build runs `next build`, exports the static site to `docs/`, then runs [scripts/build-static-pages.js](scripts/build-static-pages.js). That script prepares the custom domain and `.nojekyll` marker, copies the standalone tools and supports both `/wallets` and `/wallets/`.
+The build exports all routes to `out/`. [scripts/build-static-pages.mjs](scripts/build-static-pages.mjs) replaces the generated `docs/` directory, restores `CNAME` and `.nojekyll`, and removes stale bundles from previous builds. Directory indexes support both `/wallets` and `/wallets/` on GitHub Pages.
 
-[The GitHub Actions workflow](.github/workflows/build-and-deploy.yml) installs dependencies with `--frozen-lockfile`, builds the site and deploys the `docs/` artifact to GitHub Pages. Pushes to `master` trigger the workflow.
+[GitHub Actions](.github/workflows/build-and-deploy.yml) uses Node.js 26, `npm ci`, audit, lint, content checks and the static build. Pull requests are checked but do not deploy. Pushes to `master` deploy the prepared artifact to GitHub Pages.
 
-The exported HTML and `_next/` assets are generated output. Make source changes in the directories above rather than editing the export.
+The historical paper-wallet and seed-phrase generators are archived, not served. Their public routes now link to official source resources instead of executing unmaintained cryptographic code in visitors' browsers.
+
+## artwork
+
+The original bitmap is [public/images/verge-retrowave-hero.png](public/images/verge-retrowave-hero.png); the site uses a compressed WebP version. It was generated with the built-in image generator using the Verge Core symbol as a brand reference, not a wallet screenshot.
+
+<details>
+<summary>Hero image prompt</summary>
+
+Create a photoreal 3D render of a precision-machined graphite and brushed-chrome Verge V emblem, preserving the reference's nested open V geometry. Stand it at a three-quarter angle on a dark architectural floor, occupying the right 45 percent of a wide landscape composition, with clean charcoal negative space on the left for real website text. Contemporary retrowave: cyan #57e2e5 edge lighting, pink #ef95ce opposing rim, charcoal #101215 background, fine material detail and restrained floor reflections. No words, numbers, additional logos, UI, particles, bokeh or decorative orbs. Wide 16:9 composition; keep the full emblem visible.
+
+</details>
 
 ## contribute
 
-Website fixes, content updates, translations and accessibility improvements are welcome.
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md), branch from `master`, make your changes and run the relevant build and lint checks before opening a pull request. For security reporting, see [SECURITY.md](SECURITY.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Keep changes focused and run checks before submitting a pull request.
 
 ## people
-
-Thanks to the developers, maintainers, designers, translators and community contributors who keep the website running.
 
 <picture>
   <source media="(max-width: 760px)" srcset=".github/assets/readme/table-people-mobile.svg">
@@ -193,7 +179,7 @@ Thanks to the developers, maintainers, designers, translators and community cont
 
 </details>
 
-See everyone who has contributed in the [contributors graph](https://github.com/vergecurrency/vergecurrency.com/graphs/contributors).
+See everyone in the [contributors graph](https://github.com/vergecurrency/vergecurrency.com/graphs/contributors).
 
 ## license
 

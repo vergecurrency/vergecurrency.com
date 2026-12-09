@@ -1,0 +1,21 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "files": {
+    "includes": [
+      "app/**",
+      "components/**",
+      "lib/**",
+      "tests/**",
+      "scripts/**",
+      "!legacy/**",
+      "!content/**",
+      "!public/**"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2 },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } },
+  "overrides": [
+    { "includes": ["**/*.css"], "linter": { "rules": { "style": { "noDescendingSpecificity": "off" }, "complexity": { "noImportantStyles": "off" } } } },
+    { "includes": ["**/*.tsx"], "linter": { "rules": { "performance": { "noImgElement": "off" } } } }
+  ]
+}

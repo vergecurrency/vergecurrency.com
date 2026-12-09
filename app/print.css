@@ -1,0 +1,20 @@
+.site-header,
+.site-footer,
+.announcement,
+.hero-art,
+.hero-scrim,
+.article-navigation,
+.filter-toolbar,
+.search-dialog {
+  display: none !important;
+}
+body {
+  background: white !important;
+  color: black !important;
+}
+main {
+  width: 100%;
+}
+a {
+  color: inherit !important;
+}

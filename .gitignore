@@ -12,7 +12,6 @@ deploy_key
 
 # lockfiles
 # (don't ignore when ready for production)
-package-lock.json
 
 # logs
 *.log
@@ -23,6 +22,11 @@ package-lock.json
 # test output
 test/**/out
 .DS_Store
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+.preview/
 locales/**/*.missing.json
 
 # IDE specific

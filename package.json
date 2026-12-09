@@ -1,83 +1,46 @@
 {
   "name": "vergecurrency.com",
-  "version": "1.0.0",
-  "description": "Built in ReactJS",
-  "main": "index.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The official Verge Currency website. Community built. Open source.",
   "scripts": {
-    "test": "yarn build && ./node_modules/.bin/sass-lint styles",
-    "dev": "node server.js",
-    "build": "node node_modules/next/dist/bin/next build && node node_modules/next/dist/bin/next export -o docs && node scripts/build-static-pages.js",
-    "prestart": "next build",
-    "start": "NODE_ENV=production node server.js",
-    "lint": "./node_modules/.bin/eslint . --fix",
-    "updateLanguages": "node locales/updateLanguages.js",
-    "predeploy": "yarn updateLanguages && yarn build",
-    "deploy": "gh-pages -t true -m 'Github automated build' -d docs"
+    "predev": "node scripts/prepare-assets.mjs",
+    "prebuild": "node scripts/prepare-assets.mjs",
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build && node scripts/build-static-pages.mjs",
+    "start": "node scripts/serve.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run typecheck && node --test tests/content.test.mjs",
+    "test": "playwright test",
+    "audit": "npm audit --audit-level=high",
+    "lint": "biome check app components lib tests scripts",
+    "readme:tables": "node scripts/build-readme-tables.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "i18next": "27.2.11",
+    "katex": "0.19.1",
+    "lucide-react": "1.89.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "18.0.3",
+    "sanitize-html": "2.18.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/sanitize-html": "2.16.2",
+    "typescript": "7.0.2"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/vergecurrency/vergecurrency.com.git"
   },
-  "engines": {
-    "node": "22.22.1"
-  },
-  "keywords": [],
-  "author": "Stan Faas & Edwin de Boer",
-  "contributors": [
-    "StanFaas <stanfaas@gmail.com>",
-    "EdwinB89 <edwinb276@gmail.com>"
-  ],
-  "license": "ISC",
-  "homepage": "https://www.vergecurrency.com",
-  "dependencies": {
-    "@alienfast/i18next-loader": "^1.0.14",
-    "@fortawesome/fontawesome-svg-core": "^6.7.2",
-    "@fortawesome/free-brands-svg-icons": "^7.3.1",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@fortawesome/react-fontawesome": "^0.2.2",
-    "autoprefixer": "10.4.27",
-    "compression": "^1.8.1",
-    "deep-filter": "^1.0.2",
-    "express": "^4.22.0",
-    "gh-pages": "^6.2.0",
-    "glob": "^11.1.0",
-    "glob-all": "^3.1.0",
-    "i18next": "^10.3.0",
-    "i18next-browser-languagedetector": "^2.1.0",
-    "i18next-fs-backend": "2.6.1",
-    "i18next-http-middleware": "3.9.2",
-    "isomorphic-unfetch": "^4.0.2",
-    "moment": "^2.31.0",
-    "moment-timezone": "0.6.4",
-    "next": "12.3.4",
-    "normalize.css": "^8.0.1",
-    "npm-update-all": "^1.0.1",
-    "nprogress": "^0.2.0",
-    "platform": "^1.3.5",
-    "postcss-easy-import": "^4.0.0",
-    "prop-types": "^15.7.2",
-    "react": "18.2.0",
-    "react-burger-menu": "^3.1.0",
-    "react-dom": "18.2.0",
-    "react-expand-collapse": "^0.2.0",
-    "react-i18next": "^7.3.4",
-    "react-lazyload": "^3.2.1",
-    "react-moment": "1.2.2",
-    "react-web-tabs": "^1.0.1",
-    "sass": "^1.105.0"
-  },
-  "devDependencies": {
-    "babel-loader": "8.0.6",
-    "eslint": "8.57.1",
-    "eslint-config-airbnb": "^19.0.4",
-    "eslint-config-airbnb-standard": "^3.1.0",
-    "eslint-plugin-import": "2.32.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^4.6.2",
-    "postcss": "8.5.8",
-    "sass-lint": "^1.13.1",
-    "uglify-js": "git+https://github.com/mishoo/UglifyJS2.git#harmony-v3.3.10"
-  },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "license": "MIT"
 }

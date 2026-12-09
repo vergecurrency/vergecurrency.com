@@ -14,18 +14,19 @@ We actively welcome your pull requests.
 6. PR's must be rebased before merge (feel free to ask for help)
 7. You may merge the Pull Request in once you have the sign-off of two other developers, or if you do not have permission to do that, you may request the second reviewer to merge it for you.
 
-## Add yourself as a contributor
+## Local checks
 
-This project follows the [all contributors](https://github.com/kentcdodds/all-contributors) specification. To add yourself to the table of contributors on the README.md,
-please use the automated script as part of your PR:
+Use Node.js 26 LTS and npm. Install locked dependencies and run the active checks:
 
 ```console
-npm run add-contributor <YOUR_GITHUB_USERNAME>
+npm ci
+npm run audit
+npm run lint
+npm run check
+npm run build
 ```
 
-Follow the prompt. If you've already added yourself to the list and are making a
-new type of contribution, you can run it again and select the added contribution
-type.
+For interface changes, start the local site and run `npm test` for desktop and mobile browser coverage. See README.md for browser setup and content locations. Do not edit generated files under docs/ or modify archived code under legacy/ as part of active site changes.
 
 ## License
 
