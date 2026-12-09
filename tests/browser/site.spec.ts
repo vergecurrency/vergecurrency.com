@@ -452,12 +452,10 @@ test("key pages remain framed at narrow, tablet and wide desktop widths", async 
           .getByRole("button", { name: "Public testnet", exact: true })
           .click();
         await expect(
-          page
-            .locator(".activation-actions")
-            .getByRole("link", {
-              name: "Public testnet faucet (opens in a new tab)",
-              exact: true,
-            }),
+          page.locator(".activation-actions").getByRole("link", {
+            name: "Public testnet faucet (opens in a new tab)",
+            exact: true,
+          }),
         ).toBeVisible();
       }
       expect(
