@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { expect, test } from "@playwright/test";
 import content from "../../content/pages.json";
+import milestoneSource from "../../lists/milestones.json";
 
 test("homepage renders and the responsive layout stays within the viewport", async ({
   page,
@@ -83,15 +84,20 @@ test("exchange and vendor searches have real empty and recovery states", async (
 });
 test("milestones can be filtered by year and search", async ({ page }) => {
   await page.goto("/milestones/");
-  await expect(page.locator(".timeline-entry").first()).toContainText(
-    "VergeQX / Verge Core v27 launched",
-  );
-  await expect(page.locator(".timeline-entry").nth(1)).toContainText(
-    "29th November 2026",
-  );
-  await expect(
-    page.locator(".timeline-entry").nth(1).getByRole("link"),
-  ).toHaveAttribute("href", "https://testnet.vergecurrency.com/");
+  const latest = [...milestoneSource.milestones].reverse().slice(0, 3);
+  for (const [index, milestone] of latest.entries()) {
+    const entry = page.locator(".timeline-entry").nth(index);
+    await expect(entry).toContainText(milestone.title);
+    await expect(entry).toContainText(milestone.doneDate || "In progress");
+    if (milestone.infoUrl) {
+      await expect(entry.getByRole("link")).toHaveAttribute(
+        "href",
+        milestone.infoUrl,
+      );
+    } else {
+      await expect(entry.getByRole("link")).toHaveCount(0);
+    }
+  }
   await page
     .getByRole("combobox", { name: "Milestone year" })
     .selectOption("2026");

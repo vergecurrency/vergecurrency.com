@@ -2492,6 +2492,17 @@
       "progressState": "100",
       "infoLabel": "Read the announcement on X",
       "infoUrl": "https://x.com/vergecurrency/status/2129968627428302884"
+    },
+    {
+      "id": "milestone-232",
+      "done": true,
+      "doneDate": "9th December 2026",
+      "title": "Verge Currency launches redesigned open-source website",
+      "description": "Verge Currency unveils a complete redesign of its open-source website, featuring a fresh retrowave look and a modernized platform. The overhaul builds on the work of 108 contributors since the website's inception in 2017.",
+      "progress": 100,
+      "progressState": "100",
+      "infoLabel": "Read the announcement on X",
+      "infoUrl": "https://x.com/vergecurrency/status/2130843525579149487"
     }
   ]
 }

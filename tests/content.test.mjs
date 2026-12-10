@@ -65,15 +65,27 @@ test("All existing languages are retained", () => {
 });
 test("New milestones are chronological and removed content is absent", () => {
   const { milestones } = read("lists/milestones.json");
+  const testnet = milestones.find((item) => item.id === "milestone-230");
+  const core = milestones.find((item) => item.id === "milestone-231");
+  const website = milestones.find((item) => item.id === "milestone-232");
+  assert(testnet && core && website);
   assert.deepEqual(
-    milestones.slice(-2).map((item) => item.doneDate),
-    ["29th November 2026", "7th December 2026"],
+    [testnet.doneDate, core.doneDate, website.doneDate],
+    ["29th November 2026", "7th December 2026", "9th December 2026"],
   );
-  assert.equal(milestones.at(-2).infoUrl, "https://testnet.vergecurrency.com/");
+  assert(milestones.indexOf(testnet) < milestones.indexOf(core));
+  assert(milestones.indexOf(core) < milestones.indexOf(website));
+  assert.equal(testnet.infoUrl, "https://testnet.vergecurrency.com/");
   assert.equal(
-    milestones.at(-1).infoUrl,
+    core.infoUrl,
     "https://x.com/vergecurrency/status/2129968627428302884",
   );
+  assert.equal(
+    website.infoUrl,
+    "https://x.com/vergecurrency/status/2130843525579149487",
+  );
+  assert.match(website.description, /108 contributors/);
+  assert.match(website.description, /2017/);
   assert(
     !JSON.stringify(read("lists/team.json")).match(/grandpriest|cryptooza/i),
   );
