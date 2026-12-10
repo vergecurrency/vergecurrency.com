@@ -39,7 +39,7 @@ const resources = [
   },
   {
     href: "/milestones",
-    title: "Milestones",
+    title: "Milestones & News",
     description: "A history of building",
     icon: Network,
   },
