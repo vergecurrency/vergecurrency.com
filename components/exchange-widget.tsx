@@ -2,8 +2,13 @@
 import { ExternalLink, LockKeyhole, Repeat2 } from "lucide-react";
 import { useState } from "react";
 import { External } from "./ui";
-export function ExchangeWidget() {
+export function ExchangeWidget({
+  variant = "preview",
+}: {
+  variant?: "preview" | "inline";
+}) {
   const [loaded, setLoaded] = useState(false);
+  const inline = variant === "inline";
   return (
     <div className="exchange-widget">
       <div className="widget-heading">
@@ -13,7 +18,7 @@ export function ExchangeWidget() {
         </span>
         <LockKeyhole size={16} />
       </div>
-      {loaded ? (
+      {inline || loaded ? (
         <iframe
           title="StealthEX cryptocurrency exchange"
           src="https://stealthex.io/widget/1c5c64de-0ac0-4b79-a393-e447de460c42"
@@ -40,12 +45,14 @@ export function ExchangeWidget() {
           </button>
         </div>
       )}
-      <div className="widget-footer">
-        <p>Rates, fees and availability are provided by StealthEX.</p>
-        <External href="https://stealthex.io/?ref=Q0knMA2BpI">
-          Open on StealthEX <ExternalLink size={13} />
-        </External>
-      </div>
+      {!inline && (
+        <div className="widget-footer">
+          <p>Rates, fees and availability are provided by StealthEX.</p>
+          <External href="https://stealthex.io/?ref=Q0knMA2BpI">
+            Open on StealthEX <ExternalLink size={13} />
+          </External>
+        </div>
+      )}
     </div>
   );
 }

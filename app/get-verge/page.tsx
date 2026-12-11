@@ -47,7 +47,7 @@ export default function GetVergePage() {
               </span>
             </div>
           </div>
-          <ExchangeWidget />
+          <ExchangeWidget variant="inline" />
         </section>
         <section className="section">
           <SectionHeading

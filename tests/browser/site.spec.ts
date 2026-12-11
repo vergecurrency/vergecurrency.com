@@ -65,7 +65,7 @@ test("wallet filters preserve the released iOS download", async ({ page }) => {
 test("exchange and vendor searches have real empty and recovery states", async ({
   page,
 }) => {
-  await page.goto("/get-verge/");
+  await page.goto("/get-verge/", { waitUntil: "domcontentloaded" });
   await page
     .getByRole("searchbox", { name: "Search exchanges" })
     .fill("Binance");
@@ -81,6 +81,22 @@ test("exchange and vendor searches have real empty and recovery states", async (
   ).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(page.locator(".listing-card")).toHaveCount(24);
+});
+test("Get Verge opens with the StealthEX widget and no preview or footer", async ({
+  page,
+}) => {
+  await page.route("https://stealthex.io/widget/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "<h1>Exchange</h1>" }),
+  );
+  await page.goto("/get-verge/");
+  const widget = page.locator(".exchange-widget");
+  await expect(
+    widget
+      .frameLocator('iframe[title="StealthEX cryptocurrency exchange"]')
+      .getByRole("heading", { name: "Exchange", exact: true }),
+  ).toBeVisible();
+  await expect(widget.locator(".widget-placeholder")).toHaveCount(0);
+  await expect(widget.locator(".widget-footer")).toHaveCount(0);
 });
 test("milestones can be filtered by year and search", async ({ page }) => {
   await page.goto("/milestones/");
@@ -158,12 +174,14 @@ test("press links open in a new tab and StealthEX is available", async ({
   await expect(links).toHaveCount(12);
   for (const link of await links.all())
     await expect(link).toHaveAttribute("target", "_blank");
+  const frame = page.locator(
+    'iframe[title="StealthEX cryptocurrency exchange"]',
+  );
+  await expect(frame).toHaveCount(0);
   await page
     .getByRole("button", { name: "Open exchange", exact: true })
     .click();
-  await expect(
-    page.locator('iframe[title="StealthEX cryptocurrency exchange"]'),
-  ).toHaveAttribute("src", /stealthex\.io/);
+  await expect(frame).toHaveAttribute("src", /stealthex\.io/);
 });
 test("blockchain specs has its own navigation item and responsive protocol diagrams", async ({
   page,
