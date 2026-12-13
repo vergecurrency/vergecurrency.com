@@ -459,6 +459,60 @@ test("information routes and slash variants remain available", async ({
     expect(response.status(), path).toBe(200);
   }
 });
+test("developer quick starts link to testnet tools and copy commands", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/developers/");
+  const explorer = page.getByRole("link", {
+    name: "Testnet explorer",
+    exact: true,
+  });
+  const faucet = page.getByRole("link", {
+    name: "Testnet faucet",
+    exact: true,
+  });
+  await expect(explorer).toHaveAttribute(
+    "href",
+    "https://testnet.vergecurrency.com",
+  );
+  await expect(faucet).toHaveAttribute(
+    "href",
+    "https://faucet.vergecurrency.com",
+  );
+  await expect(explorer).toHaveAttribute("target", "_blank");
+  await expect(faucet).toHaveAttribute("target", "_blank");
+
+  const contents = page.getByRole("navigation", { name: "On this page" });
+  await contents.getByRole("link", { name: "Docker", exact: true }).click();
+  await expect(page).toHaveURL(/#docker$/);
+  const docker = page.getByRole("region", { name: "Docker Verge Daemon" });
+  const command = docker.locator("pre").filter({ hasText: "docker run" });
+  await docker
+    .getByRole("button", { name: "Copy Start the testnet container (Bash)" })
+    .click();
+  await expect(
+    docker.getByRole("status").filter({ hasText: "Copied to clipboard" }),
+  ).toBeAttached();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied.replaceAll("\r\n", "\n")).toBe(await command.textContent());
+  expect(copied).toContain("-testnet getblockchaininfo");
+  expect(copied).not.toContain("-p 20104");
+
+  for (const name of [
+    "Bitcore Lib XVG",
+    "Node.js",
+    "Python",
+    "PHP",
+    "Ruby",
+    "Bitcore",
+  ]) {
+    await expect(
+      page.getByRole("region", { name, exact: true }).locator("pre").first(),
+    ).toBeVisible();
+  }
+});
 test("key pages remain framed at narrow, tablet and wide desktop widths", async ({
   page,
 }, info) => {
@@ -468,7 +522,12 @@ test("key pages remain framed at narrow, tablet and wide desktop widths", async 
   );
   for (const width of [320, 768, 1024, 1280, 1920]) {
     await page.setViewportSize({ width, height: width < 700 ? 844 : 1000 });
-    for (const path of ["/", "/wallets/", "/blockchain-specs/"]) {
+    for (const path of [
+      "/",
+      "/wallets/",
+      "/blockchain-specs/",
+      "/developers/",
+    ]) {
       await page.goto(path);
       await expect(page.locator("main h1")).toBeVisible();
       if (path === "/blockchain-specs/") {

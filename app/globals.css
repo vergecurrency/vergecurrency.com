@@ -1102,17 +1102,6 @@ p {
   color: #7e8a98;
   margin-left: auto;
 }
-.developer-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px 40px;
-}
-.developer-grid .resource-link {
-  min-height: 110px;
-}
-.developer-guides {
-  padding-top: 0;
-}
 .business-partners {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -2292,10 +2281,6 @@ p {
   }
 }
 @media (max-width: 640px) {
-  .developer-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
   .business-partners {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;

@@ -1,0 +1,244 @@
+.dev-layout {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 840px);
+  gap: 54px;
+  align-items: start;
+  padding-block: 42px 70px;
+}
+
+.dev-contents {
+  position: sticky;
+  top: 104px;
+  max-height: calc(100dvh - 124px);
+  overflow: auto;
+  border-inline-start: 1px solid var(--border);
+  padding-inline: 16px 6px;
+  font-size: 14px;
+}
+
+.dev-contents > div + div {
+  margin-top: 18px;
+}
+
+.dev-contents p {
+  margin-bottom: 6px;
+  color: var(--pink);
+  font-size: 12px;
+  font-family: var(--font-mono), monospace;
+  text-transform: uppercase;
+}
+
+.dev-contents ul,
+.dev-resources {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dev-contents a {
+  display: inline-block;
+  padding-block: 4px;
+  color: var(--muted);
+}
+
+.dev-contents a:hover,
+.dev-contents a:focus-visible {
+  color: var(--cyan);
+}
+
+.dev-section {
+  padding-block: 32px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.dev-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.dev-section h2 {
+  margin-block: 0 12px;
+  font-size: 32px;
+  text-wrap: initial;
+}
+
+.dev-kicker {
+  margin: 0 0 8px;
+  color: var(--pink);
+  text-transform: uppercase;
+  font:
+    12px / 1.65 var(--font-mono),
+    monospace;
+}
+
+.dev-section > p:not(.dev-kicker),
+.dev-steps {
+  color: var(--muted);
+  max-width: 72ch;
+  margin-bottom: 16px;
+}
+
+.dev-section :is(p, li, dd) code {
+  color: var(--lime);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.88em;
+}
+
+.dev-section :is(p, li) a:not(.text-link) {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dev-actions,
+.dev-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-block: 16px;
+}
+
+.dev-network {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  margin-block: 22px 16px;
+  padding-block: 14px;
+  border-block: 1px solid var(--border);
+}
+
+.dev-network dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dev-network dd {
+  margin: 0;
+}
+
+.dev-steps {
+  padding-inline-start: 1.5rem;
+}
+
+.dev-steps li {
+  padding-inline-start: 0.3rem;
+  margin-bottom: 5px;
+}
+
+.dev-steps li::marker {
+  color: var(--cyan);
+  font-family: var(--font-mono), monospace;
+}
+
+.dev-snippet {
+  margin: 14px 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #121619;
+}
+
+.dev-snippet figcaption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 3px 6px 3px 14px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 5px 5px 0 0;
+  background: var(--surface);
+  color: var(--muted);
+  font:
+    13px / 1.5 var(--font-mono),
+    monospace;
+}
+
+.dev-snippet pre {
+  margin: 0;
+  padding: 13px 14px;
+  overflow-x: auto;
+  color: var(--text);
+  font:
+    13px / 1.7 var(--font-mono),
+    monospace;
+  tab-size: 2;
+}
+
+.dev-snippet code {
+  font: inherit;
+}
+
+.dev-copy {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--cyan);
+}
+
+.dev-copy:hover {
+  background: var(--raised);
+  border-color: var(--border);
+}
+
+.dev-copy-error {
+  grid-column: 1 / -1;
+  color: var(--gold);
+  padding-bottom: 3px;
+}
+
+.dev-resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 16px;
+}
+
+.dev-resources a {
+  padding-block: 5px;
+}
+
+@media (max-width: 800px) {
+  .dev-heading .page-heading {
+    padding-block: 32px 28px;
+  }
+
+  .dev-heading .page-heading h1 {
+    margin-bottom: 14px;
+    font-size: 36px;
+  }
+
+  .dev-heading .page-intro {
+    font-size: 16px;
+  }
+
+  .dev-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 22px 48px;
+  }
+
+  .dev-contents {
+    position: static;
+    max-height: none;
+    border-inline-start: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 16px;
+  }
+
+  .dev-contents > div + div {
+    margin-top: 8px;
+  }
+
+  .dev-contents ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+
+  .dev-section h2 {
+    font-size: 26px;
+  }
+}
