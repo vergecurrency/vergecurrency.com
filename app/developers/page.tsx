@@ -227,10 +227,10 @@ export default function DevelopersPage() {
             <p className="dev-kicker">CONTAINER NODE</p>
             <h2 id="docker">Docker Verge Daemon</h2>
             <p>
-              Run the v27 daemon in Docker with a persistent volume. The health
-              check queries testnet, and only the peer port is published. Omit{" "}
-              <code>-p 21104:21104</code> if you do not need inbound peers or
-              already have a testnet node on that port.
+              Run the latest published Verge daemon in Docker with a persistent
+              volume. The health check queries testnet, and only the peer port
+              is published. Omit <code>-p 21104:21104</code> if you do not need
+              inbound peers or already have a testnet node on that port.
             </p>
             <div className="dev-links">
               <SourceLink href={dockerRepo}>Docker repository</SourceLink>
@@ -242,6 +242,12 @@ export default function DevelopersPage() {
               label="Start the testnet container (Bash)"
               code={dockerStart}
             />
+            <p>
+              <code>--pull=always</code> checks for a newer image before
+              creating the container. To upgrade an existing container, recreate
+              it with the same volume; restarting alone does not update the
+              image.
+            </p>
             <p>
               Use <code>docker exec</code> for local RPC calls without exposing
               the RPC port on your host.

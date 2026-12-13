@@ -9,10 +9,11 @@ export VERGE_RPC_PASSWORD='your-config-password'`;
 
 export const dockerStart = String.raw`docker volume create verge-testnet
 docker run -d --name vergetestnet --restart unless-stopped \
+  --pull=always \
   --mount source=verge-testnet,target=/coin/home \
   --health-cmd="verge-cli -datadir=/coin/home -testnet getblockchaininfo" \
   -p 21104:21104 \
-  vergecurrency/verge:27.1.0 \
+  vergecurrency/verge:latest \
   verged -daemon=0 -datadir=/coin/home -testnet -printtoconsole`;
 
 export const dockerInspect = `docker exec vergetestnet verge-cli -datadir=/coin/home -testnet getblockchaininfo

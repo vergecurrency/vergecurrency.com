@@ -497,6 +497,8 @@ test("developer quick starts link to testnet tools and copy commands", async ({
   ).toBeAttached();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied.replaceAll("\r\n", "\n")).toBe(await command.textContent());
+  expect(copied).toContain("vergecurrency/verge:latest");
+  expect(copied).toContain("--pull=always");
   expect(copied).toContain("-testnet getblockchaininfo");
   expect(copied).not.toContain("-p 20104");
 
