@@ -156,17 +156,7 @@ export function WalletDirectory() {
                 <span className="tag">{platformName(wallet.os)}</span>
               </div>
               <h2>{wallet.name}</h2>
-              <p>
-                {/Slim/.test(wallet.name)
-                  ? "A light, fast desktop wallet for everyday Verge."
-                  : /Core/.test(wallet.name)
-                    ? "The full Verge node and wallet experience."
-                    : /iOS|Android/.test(wallet.os)
-                      ? "Your Verge, ready to go wherever you do."
-                      : /Meta/.test(wallet.os)
-                        ? "The Verge wallet on the Meta VR platform."
-                        : "Explore this open-source Verge wallet option."}
-              </p>
+              <p>{wallet.description}</p>
               {wallet.available && wallet.url ? (
                 <External href={wallet.url} className="button button-primary">
                   <Download size={17} />

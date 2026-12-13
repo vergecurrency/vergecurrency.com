@@ -46,6 +46,11 @@ test("Wallet download links are usable and the iOS release remains active", () =
   assert.match(ios.url, /apps\.apple\.com/);
   assert(!/coming soon/i.test(ios.name));
 });
+test("Every wallet shown in the directory has a description", () => {
+  const { wallets } = read("lists/wallets.json");
+  for (const wallet of wallets.filter((wallet) => wallet.os !== "all"))
+    assert(wallet.description?.trim(), wallet.name);
+});
 test("Local font and hero assets are present", () => {
   for (const file of [
     "public/fonts/space-grotesk.ttf",

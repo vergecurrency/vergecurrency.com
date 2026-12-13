@@ -62,6 +62,30 @@ test("wallet filters preserve the released iOS download", async ({ page }) => {
   );
   await expect(cards).not.toContainText("Coming soon");
 });
+test("wallet cards describe the Docker daemon and Meta VR app", async ({
+  page,
+}) => {
+  await page.goto("/wallets/");
+  const cards = page.locator(".wallet-download-card");
+  const docker = cards.filter({
+    has: page.getByRole("heading", { name: "Verge Docker", exact: true }),
+  });
+  const meta = cards.filter({
+    has: page.getByRole("heading", {
+      name: "Verge XVR (Meta VR Platform)",
+      exact: true,
+    }),
+  });
+  await expect(docker.locator("p")).toContainText(
+    "daemon in a Docker container",
+  );
+  await expect(meta.locator("p")).toContainText("virtual reality wallet app");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});
 test("exchange and vendor searches have real empty and recovery states", async ({
   page,
 }) => {

@@ -10,6 +10,7 @@
     },
     {
       "name": "Apple iOS Wallet",
+      "description": "Send, receive, and manage XVG from your iPhone.",
       "url": "https://apps.apple.com/us/app/verge-wallet/id6755309881",
       "classNames": "wallets--icon__apple wallets--icon__apple--tor",
       "classWhite": "wallets--icon__apple-white wallets--icon__apple--tor-white",
@@ -22,6 +23,7 @@
     },
     {
       "name": "Verge XVR Wallet (Android)",
+      "description": "Send, receive, and manage XVG on your Android device.",
       "url": "https://play.google.com/store/apps/details?id=com.vergepay.wallet",
       "classNames": "wallets--icon__android wallets--icon__android--tor",
       "classWhite": "wallets--icon__android-white wallets--icon__android--tor-white",
@@ -34,6 +36,7 @@
     },
 	{
       "name": "Verge XVR (Meta VR Platform)",
+      "description": "A virtual reality wallet app for Meta Quest headsets running Horizon OS.",
       "url": "https://github.com/vergecurrency/vergexvr/releases/download/v26.5.1/vergexvr-meta.zip",
       "classNames": "wallets--icon__android wallets--icon__android--tor",
       "classWhite": "wallets--icon__android-white wallets--icon__android--tor-white",
@@ -46,6 +49,7 @@
     },
     {
       "name": "Paper Wallet",
+      "description": "An offline tool for generating a Verge address and printing its private key.",
       "url": "https://github.com/vergecurrency/verge-paperwallet/releases",
       "classNames": "wallets--icon__paperwallet",
       "classWhite": "wallets--icon__paperwallet-white",
@@ -58,6 +62,7 @@
     },
     {
       "name": "Verge Core Wallet Windows",
+      "description": "A desktop wallet that runs a full Verge node and verifies the blockchain locally.",
       "url": "https://github.com/vergecurrency/VERGE/releases/latest",
       "classNames": "wallets--icon__windows wallets--icon__windows--tor",
       "classWhite": "wallets--icon__windows-white wallets--icon__windows--tor-white",
@@ -70,6 +75,7 @@
     },
     {
       "name": "Verge Core Wallet macOS",
+      "description": "A desktop wallet that runs a full Verge node and verifies the blockchain locally.",
       "url": "https://github.com/vergecurrency/VERGE/releases/latest",
       "classNames": "wallets--icon__apple wallets--icon__apple--tor",
       "classWhite": "wallets--icon__apple-white wallets--icon__apple--tor-white",
@@ -82,6 +88,7 @@
     },
     {
       "name": "Verge Core Wallet Linux",
+      "description": "A desktop wallet that runs a full Verge node and verifies the blockchain locally.",
       "url": "https://github.com/vergecurrency/VERGE/releases/latest",
       "classNames": "wallets--icon__linux wallets--icon__linux--tor",
       "classWhite": "wallets--icon__linux-white wallets--icon__linux--tor-white",
@@ -94,6 +101,7 @@
     },
 	{
       "name": "Verge Core Raspberry Pi",
+      "description": "A Verge Core build for running a full node on a Raspberry Pi.",
       "url": "https://github.com/vergecurrency/verge/releases/tag/v26.10.2",
       "classNames": "wallets--icon__raspberrypi wallets--icon__raspberrypi--tor",
       "classWhite": "wallets--icon__raspberrypi-white wallets--icon__raspberrypi--tor-white",
@@ -106,6 +114,7 @@
     },
 	{
       "name": "Verge Docker",
+      "description": "Run Verge Core as a background daemon in a Docker container, without the desktop interface.",
       "url": "https://hub.docker.com/r/vergecurrency/verge",
       "classNames": "wallets--icon__linux wallets--icon__linux--tor",
       "classWhite": "wallets--icon__linux-white wallets--icon__linux--tor-white",
@@ -118,6 +127,7 @@
     },
 	{
       "name": "Verge Flatpak Linux",
+      "description": "The Verge Core desktop wallet packaged as a Flatpak for Linux.",
       "url": "https://github.com/flathub/org.vergecurrency.verge-qt",
       "classNames": "wallets--icon__linux wallets--icon__linux--tor",
       "classWhite": "wallets--icon__linux-white wallets--icon__linux--tor-white",
@@ -130,6 +140,7 @@
     },
     {
       "name": "Verge Slim for Windows (.exe)",
+      "description": "A lightweight desktop wallet for sending, receiving, and managing XVG without running a full node.",
       "url": "https://github.com/vergecurrency/VergeSlim/releases",
       "classNames": "wallets--icon__windows wallets--icon__windows--tor",
       "classWhite": "wallets--icon__windows-white wallets--icon__windows--tor-white",
@@ -141,6 +152,7 @@
     },
     {
       "name": "Verge Slim for macOS (.dmg)",
+      "description": "A lightweight desktop wallet for sending, receiving, and managing XVG without running a full node.",
       "url": "https://github.com/vergecurrency/VergeSlim/releases",
       "classNames": "wallets--icon__apple wallets--icon__apple--tor",
       "classWhite": "wallets--icon__apple-white wallets--icon__apple--tor-white",
@@ -152,6 +164,7 @@
     },
     {
       "name": "Verge Slim Linux (AppImage)",
+      "description": "A lightweight desktop wallet for sending, receiving, and managing XVG without running a full node.",
       "url": "https://github.com/vergecurrency/VergeSlim/releases",
       "classNames": "wallets--icon__linux wallets--icon__linux--tor",
       "classWhite": "wallets--icon__linux-white wallets--icon__linux--tor-white",

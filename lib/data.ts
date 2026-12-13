@@ -7,6 +7,7 @@ import walletsSource from "@/lists/wallets.json";
 
 export type WalletRecord = {
   name: string;
+  description: string;
   url: string;
   os: string;
   available: boolean;
