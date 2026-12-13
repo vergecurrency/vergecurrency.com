@@ -62,6 +62,35 @@ test("wallet filters preserve the released iOS download", async ({ page }) => {
   );
   await expect(cards).not.toContainText("Coming soon");
 });
+test("staking filter returns only Verge Core for supported platforms", async ({
+  page,
+}) => {
+  await page.goto("/wallets/");
+  const staking = page.getByRole("button", { name: "Staking", exact: true });
+  await staking.click();
+  await expect(staking).toHaveAttribute("aria-pressed", "true");
+
+  const cards = page.locator(".wallet-download-card");
+  await expect(cards.getByRole("heading")).toHaveText([
+    "Verge Core Wallet Windows",
+    "Verge Core Wallet macOS",
+    "Verge Core Wallet Linux",
+    "Verge Core Raspberry Pi",
+  ]);
+
+  await page
+    .getByRole("combobox", { name: "Platform", exact: true })
+    .selectOption("Raspberry Pi");
+  await expect(cards.getByRole("heading")).toHaveText(
+    "Verge Core Raspberry Pi",
+  );
+  await expect(
+    cards.getByRole("link", { name: "Download", exact: true }),
+  ).toHaveAttribute(
+    "href",
+    "https://github.com/vergecurrency/verge/releases/latest",
+  );
+});
 test("wallet cards describe the Docker daemon and Meta VR app", async ({
   page,
 }) => {

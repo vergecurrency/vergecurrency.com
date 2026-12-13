@@ -62,6 +62,7 @@
     },
     {
       "name": "Verge Core Wallet Windows",
+      "staking": true,
       "description": "A desktop wallet that runs a full Verge node and verifies the blockchain locally.",
       "url": "https://github.com/vergecurrency/VERGE/releases/latest",
       "classNames": "wallets--icon__windows wallets--icon__windows--tor",
@@ -75,6 +76,7 @@
     },
     {
       "name": "Verge Core Wallet macOS",
+      "staking": true,
       "description": "A desktop wallet that runs a full Verge node and verifies the blockchain locally.",
       "url": "https://github.com/vergecurrency/VERGE/releases/latest",
       "classNames": "wallets--icon__apple wallets--icon__apple--tor",
@@ -88,6 +90,7 @@
     },
     {
       "name": "Verge Core Wallet Linux",
+      "staking": true,
       "description": "A desktop wallet that runs a full Verge node and verifies the blockchain locally.",
       "url": "https://github.com/vergecurrency/VERGE/releases/latest",
       "classNames": "wallets--icon__linux wallets--icon__linux--tor",
@@ -101,8 +104,9 @@
     },
 	{
       "name": "Verge Core Raspberry Pi",
+      "staking": true,
       "description": "A Verge Core build for running a full node on a Raspberry Pi.",
-      "url": "https://github.com/vergecurrency/verge/releases/tag/v26.10.2",
+      "url": "https://github.com/vergecurrency/verge/releases/latest",
       "classNames": "wallets--icon__raspberrypi wallets--icon__raspberrypi--tor",
       "classWhite": "wallets--icon__raspberrypi-white wallets--icon__raspberrypi--tor-white",
       "available": true,

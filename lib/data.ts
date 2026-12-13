@@ -11,6 +11,7 @@ export type WalletRecord = {
   url: string;
   os: string;
   available: boolean;
+  staking?: boolean;
   url2?: string;
   url3?: string;
   availableinstructions?: boolean;

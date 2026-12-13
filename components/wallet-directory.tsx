@@ -24,6 +24,7 @@ const groups = [
   { key: "desktop", label: "Desktop" },
   { key: "mobile", label: "Mobile & VR" },
   { key: "tools", label: "Nodes & tools" },
+  { key: "staking", label: "Staking" },
 ];
 const platformName = (os: string) =>
   ({
@@ -92,7 +93,10 @@ export function WalletDirectory() {
     () =>
       wallets.filter(
         (wallet) =>
-          (group === "all" || walletGroup(wallet) === group) &&
+          (group === "all" ||
+            (group === "staking"
+              ? wallet.staking
+              : walletGroup(wallet) === group)) &&
           (platform === "all" || platformName(wallet.os) === platform) &&
           `${wallet.name} ${platformName(wallet.os)}`
             .toLowerCase()
