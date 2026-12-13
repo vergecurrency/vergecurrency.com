@@ -512,6 +512,24 @@ test("information routes and slash variants remain available", async ({
     expect(response.status(), path).toBe(200);
   }
 });
+test("Community shows Bluesky and Twitch links with their logos", async ({
+  page,
+}) => {
+  await page.goto("/community/");
+  for (const [name, url] of [
+    ["Bluesky", "https://bsky.app/profile/vergecurrency.com"],
+    ["Twitch", "https://www.twitch.tv/sunerok"],
+  ]) {
+    const card = page.getByRole("link", { name: new RegExp(name) });
+    await expect(card).toHaveAttribute("href", url);
+    await expect(card).toHaveAttribute("target", "_blank");
+    const icon = card.getByAltText(name, { exact: true });
+    await icon.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => icon.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+});
 test("developer quick starts link to testnet tools and copy commands", async ({
   page,
   context,

@@ -140,4 +140,16 @@ export const communityLinks = [
     href: "https://www.youtube.com/@VergeCurrency",
     image: "/static/img/icons/youtube.svg",
   },
+  {
+    name: "Bluesky",
+    caption: "Verge updates on Bluesky",
+    href: "https://bsky.app/profile/vergecurrency.com",
+    image: "/static/img/icons/bluesky.svg",
+  },
+  {
+    name: "Twitch",
+    caption: "Live streams from Verge Founder, Sunerok",
+    href: "https://www.twitch.tv/sunerok",
+    image: "/static/img/icons/twitch.svg",
+  },
 ];
