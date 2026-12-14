@@ -137,7 +137,7 @@ export const communityLinks = [
   {
     name: "YouTube",
     caption: "Watch and discover",
-    href: "https://www.youtube.com/@VergeCurrency",
+    href: "https://www.youtube.com/vergecurrencyofficial",
     image: "/static/img/icons/youtube.svg",
   },
   {
