@@ -33,12 +33,10 @@ export const libraries = [
     summary:
       "Create and validate Verge addresses, derive keys, and build transactions offline. No Verge Core node is required for this example.",
     usage:
-      "From the package directory, save this as address.cjs and run node address.cjs. It generates a throwaway Post-Quantum testnet address; do not fund it.",
-    install: `git clone ${github}/bitcore-lib-xvg.git
-cd bitcore-lib-xvg/packages/bitcore-lib
-npm ci`,
+      "Save this as address.cjs in your project and run node address.cjs. It generates a throwaway Post-Quantum testnet address. Do not fund it.",
+    install: "npm install bitcore-lib-xvg",
     file: "address.cjs",
-    example: `const { Address, Networks, PQ } = require("./");
+    example: `const { Address, Networks, PQ } = require("bitcore-lib-xvg");
 
 const network = Networks.testnet;
 const address = new PQ.PrivateKey().toAddress(network).toString();

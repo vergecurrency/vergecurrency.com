@@ -295,11 +295,16 @@ export default function DevelopersPage() {
                   {library.repository.split("/").at(-1)} on GitHub
                 </SourceLink>
                 {library.id === "bitcore-lib-xvg" && (
-                  <SourceLink
-                    href={`${library.repository}/tree/master/packages/bitcore-lib`}
-                  >
-                    SDK documentation
-                  </SourceLink>
+                  <>
+                    <SourceLink href="https://www.npmjs.com/package/bitcore-lib-xvg">
+                      bitcore-lib-xvg on npm
+                    </SourceLink>
+                    <SourceLink
+                      href={`${library.repository}/tree/master/packages/bitcore-lib`}
+                    >
+                      SDK documentation
+                    </SourceLink>
+                  </>
                 )}
               </div>
               <Snippet
