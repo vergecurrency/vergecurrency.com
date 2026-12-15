@@ -305,6 +305,12 @@
       "title": "Flashift",
       "link": "flashift.app",
       "url": "https://flashift.app/"
+    },
+    {
+      "img": "../static/img/exchanges/noveraswap.png",
+      "title": "NoveraSwap",
+      "link": "noveraswap.com",
+      "url": "https://noveraswap.com/"
     }
   ]
 }
