@@ -48,16 +48,13 @@ console.log(Address.isValid(address, network));`,
     id: "nodejs",
     title: "Node.js",
     repository: `${github}/nodejs-verge`,
-    runtime: "Node.js 20+ / Git / TypeScript types included",
+    runtime: "Node.js 20+ / TypeScript types included",
     summary:
       "Call Verge Core from JavaScript or TypeScript using nodejs-verge.",
-    install: `git clone ${github}/nodejs-verge.git
-cd nodejs-verge
-npm ci
-npm run build`,
+    install: "npm install @vergecurrency/nodejs-verge",
     file: "chain.cjs",
     run: "node chain.cjs",
-    example: `const { Client } = require("./");
+    example: `const { Client } = require("@vergecurrency/nodejs-verge");
 
 const rpc = new Client({
   host: "127.0.0.1",

@@ -294,6 +294,11 @@ export default function DevelopersPage() {
                 <SourceLink href={library.repository}>
                   {library.repository.split("/").at(-1)} on GitHub
                 </SourceLink>
+                {library.id === "nodejs" && (
+                  <SourceLink href="https://www.npmjs.com/package/@vergecurrency/nodejs-verge">
+                    @vergecurrency/nodejs-verge on npm
+                  </SourceLink>
+                )}
                 {library.id === "bitcore-lib-xvg" && (
                   <>
                     <SourceLink href="https://www.npmjs.com/package/bitcore-lib-xvg">
