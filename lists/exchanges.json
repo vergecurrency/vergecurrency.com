@@ -156,6 +156,12 @@
       "link": "stealthex.io",
       "url": "https://stealthex.io/?ref=Q0knMA2BpI"
     },
+	{
+      "img": "../static/img/exchanges/silentexchange.png",
+      "title": "Silent.Exchange",
+      "link": "silent.exchange",
+      "url": "https://silent.exchange/?s=l-verge"
+    },
     {
       "img": "../static/img/exchanges/bitturk.png",
       "title": "BitTurk",
