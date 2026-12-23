@@ -77,6 +77,9 @@ export default function DevelopersPage() {
                 <a href="#testnet">Network and faucet</a>
               </li>
               <li>
+                <a href="#electrumx">ElectrumX</a>
+              </li>
+              <li>
                 <a href="#verge-core">Verge Core</a>
               </li>
               <li>
@@ -177,6 +180,31 @@ export default function DevelopersPage() {
               See the blockchain specs{" "}
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
+          </section>
+
+          <section className="dev-section" aria-labelledby="electrumx">
+            <h2 id="electrumx">ElectrumX connection menu</h2>
+            <p>Connect your Electrum client to Verge testnet.</p>
+            <dl className="dev-network">
+              <div>
+                <dt>TCP</dt>
+                <dd>
+                  <code>testnet.electrum-verge.cloud:51001</code>
+                </dd>
+              </div>
+              <div>
+                <dt>SSL / TLS</dt>
+                <dd>
+                  <code>testnet.electrum-verge.cloud:51002</code>
+                </dd>
+              </div>
+              <div>
+                <dt>WSS</dt>
+                <dd>
+                  <code>wss://testnet.electrum-verge.cloud:51004/</code>
+                </dd>
+              </div>
+            </dl>
           </section>
 
           <section className="dev-section" aria-labelledby="verge-core">
