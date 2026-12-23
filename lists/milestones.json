@@ -2503,6 +2503,17 @@
       "progressState": "100",
       "infoLabel": "Read the announcement on X",
       "infoUrl": "https://x.com/vergecurrency/status/2130843525579149487"
+    },
+    {
+      "id": "milestone-233",
+      "done": true,
+      "doneDate": "21st December 2026",
+      "title": "Verge Core v27.1.1 introduces StealthPQ",
+      "description": "StealthPQ is a new stealth address system built with post-quantum-resistant algorithms, including ML-KEM-768 and ML-DSA-44. A reusable receiving code directs each XVG payment to a fresh post-quantum address. Mainnet activation is set for block 9,759,120.",
+      "progress": 100,
+      "progressState": "100",
+      "infoLabel": "GitHub release notes and downloads",
+      "infoUrl": "https://github.com/vergecurrency/verge/releases/tag/V27.1.1"
     }
   ]
 }
