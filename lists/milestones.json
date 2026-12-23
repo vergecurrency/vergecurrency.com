@@ -2505,6 +2505,17 @@
       "infoUrl": "https://x.com/vergecurrency/status/2130843525579149487"
     },
     {
+      "id": "milestone-234",
+      "done": true,
+      "doneDate": "15th December 2026",
+      "title": "bitcore-lib-xvg v9.0.0 announced with post-quantum support",
+      "description": "The Verge JavaScript SDK adds native post-quantum addresses and transaction signing with ML-DSA-44, along with post-quantum multisig and deterministic wallet support. Transactions can spend both legacy and post-quantum outputs.",
+      "progress": 100,
+      "progressState": "100",
+      "infoLabel": "bitcore-lib-xvg on npm",
+      "infoUrl": "https://www.npmjs.com/package/bitcore-lib-xvg"
+    },
+    {
       "id": "milestone-233",
       "done": true,
       "doneDate": "21st December 2026",
