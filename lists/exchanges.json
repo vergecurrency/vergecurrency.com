@@ -317,6 +317,12 @@
       "title": "NoveraSwap",
       "link": "noveraswap.com",
       "url": "https://noveraswap.com/"
+    },
+    {
+      "img": "../static/img/exchanges/acechange.png",
+      "title": "AceChange",
+      "link": "acechange.io",
+      "url": "https://www.acechange.io/"
     }
   ]
 }
