@@ -10,9 +10,10 @@ import {
   Fingerprint,
   HeartHandshake,
   KeyRound,
-  LockKeyhole,
   Network,
   ShieldCheck,
+  Timer,
+  UserRound,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -526,30 +527,29 @@ export default function BlockchainSpecsPage() {
           </div>
           <div className="protocol-message-facts">
             <div>
-              <Fingerprint size={23} />
-              <h3>Verify the contact.</h3>
+              <Fingerprint size={23} aria-hidden="true" />
+              <h3>Confirm your contacts</h3>
               <p>
-                Recipient bundles are pinned locally. Compare full fingerprints
-                over an independently authenticated channel. New sends do not
-                silently downgrade to classical encryption.
+                Compare full chatkey fingerprints in person or through a trusted
+                channel. Verge Core pins each contact’s chatkey locally for
+                future messages.
               </p>
             </div>
             <div>
-              <Coins size={23} />
-              <h3>Funding is visible.</h3>
+              <UserRound size={23} aria-hidden="true" />
+              <h3>Choose how you identify yourself</h3>
               <p>
-                Confirmed on-chain payment authorizes relay. The funding
-                transaction, inputs and payment link remain public. Anonymous
-                sender mode does not hide that funding.
+                Identified messages carry a signature the recipient can verify.
+                Anonymous sender mode keeps the message encrypted and omits your
+                messaging identity from it.
               </p>
             </div>
             <div>
-              <LockKeyhole size={23} />
-              <h3>Keep the boundaries clear.</h3>
+              <Timer size={23} aria-hidden="true" />
+              <h3>Set the relay lifetime</h3>
               <p>
-                Retention is 1–31 days. There is no messaging ratchet or forward
-                secrecy after long-term recipient secrets are compromised, and
-                timing and routing metadata are not hidden.
+                Choose a relay window of 1 to 31 days for each encrypted
+                message. The relay network keeps the message off-chain.
               </p>
             </div>
           </div>
