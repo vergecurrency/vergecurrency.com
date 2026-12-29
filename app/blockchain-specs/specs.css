@@ -207,6 +207,10 @@
   max-width: 290px;
   margin-top: 12px;
 }
+.activation-phase > p .text-link {
+  display: inline;
+  font-size: inherit;
+}
 .activation-phase-pq > strong,
 .activation-phase-pq .phase-number {
   color: var(--pink);

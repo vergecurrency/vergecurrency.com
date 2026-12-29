@@ -28,6 +28,7 @@ export type Milestone = {
   progress?: number;
   infoUrl?: string;
   infoLabel?: string;
+  guide?: { href: string; label: string };
 };
 export const wallets = walletsSource.wallets.filter(
   (wallet) => wallet.os !== "all",

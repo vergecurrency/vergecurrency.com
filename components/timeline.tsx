@@ -1,5 +1,6 @@
 "use client";
 import { CalendarDays, ChevronDown, ExternalLink, Search } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { milestones } from "@/lib/data";
 import { EmptyState, External } from "./ui";
@@ -86,11 +87,20 @@ export function Timeline() {
                 </span>
                 <h2>{item.title}</h2>
                 <p>{item.description}</p>
-                {item.infoUrl && (
-                  <External href={item.infoUrl} className="text-link">
-                    {item.infoLabel || "More information"}
-                    <ExternalLink size={14} />
-                  </External>
+                {(item.infoUrl || item.guide) && (
+                  <div className="timeline-links">
+                    {item.infoUrl && (
+                      <External href={item.infoUrl} className="text-link">
+                        {item.infoLabel || "More information"}
+                        <ExternalLink size={14} />
+                      </External>
+                    )}
+                    {item.guide && (
+                      <Link className="text-link" href={item.guide.href}>
+                        {item.guide.label}
+                      </Link>
+                    )}
+                  </div>
                 )}
               </div>
             </li>

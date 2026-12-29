@@ -2524,7 +2524,11 @@
       "progress": 100,
       "progressState": "100",
       "infoLabel": "GitHub release notes and downloads",
-      "infoUrl": "https://github.com/vergecurrency/verge/releases/tag/V27.1.1"
+      "infoUrl": "https://github.com/vergecurrency/verge/releases/tag/V27.1.1",
+      "guide": {
+        "href": "/blockchain-specs/#stealthpq",
+        "label": "Learn about StealthPQ"
+      }
     }
   ]
 }

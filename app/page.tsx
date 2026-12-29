@@ -111,6 +111,9 @@ export default function HomePage() {
               Tor integration adds a layer of network privacy. Choose a
               self-custody wallet and keep control of your keys.
             </p>
+            <Link className="text-link" href="/blockchain-specs/#stealthpq">
+              Learn about StealthPQ
+            </Link>
           </div>
           <div>
             <span className="principle-icon pink-icon">

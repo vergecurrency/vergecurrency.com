@@ -158,13 +158,17 @@ test("milestones can be filtered by year and search", async ({ page }) => {
     const entry = page.locator(".timeline-entry").nth(index);
     await expect(entry).toContainText(milestone.title);
     await expect(entry).toContainText(milestone.doneDate || "In progress");
+    const links = entry.getByRole("link");
+    await expect(links).toHaveCount(
+      Number(Boolean(milestone.infoUrl)) + Number(Boolean(milestone.guide)),
+    );
     if (milestone.infoUrl) {
-      await expect(entry.getByRole("link")).toHaveAttribute(
-        "href",
-        milestone.infoUrl,
-      );
-    } else {
-      await expect(entry.getByRole("link")).toHaveCount(0);
+      await expect(links.first()).toHaveAttribute("href", milestone.infoUrl);
+    }
+    if (milestone.guide) {
+      await expect(
+        entry.getByRole("link", { name: milestone.guide.label, exact: true }),
+      ).toHaveAttribute("href", milestone.guide.href);
     }
   }
   await page
@@ -240,6 +244,9 @@ test("blockchain specs has its own navigation item and responsive protocol diagr
   page,
 }, info) => {
   await page.goto("/");
+  await expect(
+    page.getByRole("link", { name: "Learn about StealthPQ", exact: true }),
+  ).toHaveAttribute("href", "/blockchain-specs/#stealthpq");
   if (info.project.name === "mobile")
     await page.getByRole("button", { name: "Open navigation" }).click();
   const navigation = page.getByRole("navigation", {
@@ -256,13 +263,14 @@ test("blockchain specs has its own navigation item and responsive protocol diagr
   // biome-ignore lint/performance/useDomNodeTextContent: Rendered block boundaries must separate terms when checking visible copy.
   const displayedText = await page.locator(".protocol-page").innerText();
   const terms =
-    displayedText.match(/\bpost-quantum(?:\s+(?:addresses?|pos|smsg))?\b/gi) ||
-    [];
+    displayedText.match(
+      /\bpost-quantum(?:\s+(?:address(?:es)?|pos|smsg))?\b/gi,
+    ) || [];
   expect(terms.length).toBeGreaterThan(25);
   await expect(highlightedTerms).toHaveCount(terms.length);
   for (const term of await highlightedTerms.all()) {
     await expect(term).toHaveText(
-      /^Post-Quantum(?:\s+(?:addresses?|PoS|SMSG))?$/,
+      /^Post-Quantum(?:\s+(?:address(?:es)?|PoS|SMSG))?$/,
     );
     await expect(term).toHaveCSS("color", "rgb(255, 92, 206)");
     expect((await term.boundingBox())?.height).toBeGreaterThan(8);
@@ -277,6 +285,22 @@ test("blockchain specs has its own navigation item and responsive protocol diagr
   ).toHaveText("Post-Quantum addresses");
   await expect(page.locator("#pq-addresses .eyebrow .pq-highlight")).toHaveText(
     "Post-Quantum addresses",
+  );
+  await expect(page.locator("#pq-addresses")).toContainText("2-of-3");
+  await expect(
+    page.locator(".protocol-jump-nav").getByRole("link", { name: "StealthPQ" }),
+  ).toHaveAttribute("href", "#stealthpq");
+  await page
+    .locator(".activation-track")
+    .getByRole("link", { name: "StealthPQ" })
+    .click();
+  await expect(page).toHaveURL(/\/blockchain-specs\/#stealthpq$/);
+  await expect(page.locator("#stealthpq")).toContainText("9,759,120");
+  await expect(
+    page.getByRole("link", { name: "Set up StealthPQ in Verge-Qt" }),
+  ).toHaveAttribute(
+    "href",
+    /pq-stealth-addresses\.md#receive-and-send-in-verge-qt$/,
   );
   await page
     .getByRole("button", { name: "Public testnet", exact: true })

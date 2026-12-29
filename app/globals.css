@@ -647,6 +647,9 @@ p {
   font-size: 15px;
   margin-bottom: 0;
 }
+.principles-grid .text-link {
+  margin-top: 12px;
+}
 .wallet-family-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1705,6 +1708,11 @@ p {
   color: var(--muted);
   font-size: 15px;
   max-width: 850px;
+}
+.timeline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
 }
 .social-grid {
   display: grid;

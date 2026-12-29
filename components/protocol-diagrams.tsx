@@ -65,8 +65,12 @@ export function ActivationDiagram() {
           </h3>
           <strong>{schedule.bond}</strong>
           <p>
-            <span className="pq-highlight">Post-Quantum</span> spending and bond
-            rules begin while proof of work continues.
+            <a className="text-link" href="#stealthpq">
+              StealthPQ
+            </a>{" "}
+            and native <span className="pq-highlight">Post-Quantum</span>{" "}
+            payments become available. Bond rules begin while proof of work
+            continues.
           </p>
         </div>
         <ArrowRight className="phase-arrow" aria-hidden="true" size={22} />
@@ -250,7 +254,7 @@ export function AddressDiagram() {
   return (
     <figure className="address-diagram">
       <figcaption>
-        A NATIVE <span className="pq-highlight">Post-Quantum</span> COIN
+        A SINGLE-KEY <span className="pq-highlight">Post-Quantum</span> COIN
         DESTINATION
       </figcaption>
       <ol>

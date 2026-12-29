@@ -8,6 +8,7 @@ import {
   Cpu,
   ExternalLink,
   Fingerprint,
+  HeartHandshake,
   KeyRound,
   LockKeyhole,
   Network,
@@ -37,6 +38,8 @@ export const metadata: Metadata = {
 const core = "https://github.com/vergecurrency/verge/blob/master/README.md";
 const consensus =
   "https://github.com/vergecurrency/verge/blob/master/doc/PQPoS-Consensus.md";
+const stealthGuide =
+  "https://github.com/vergecurrency/verge/blob/master/doc/pq-stealth-addresses.md";
 const source =
   "https://github.com/vergecurrency/verge/blob/master/src/validation.cpp";
 
@@ -81,6 +84,7 @@ export default function BlockchainSpecsPage() {
           <a href="#pq-addresses">
             <span className="pq-highlight">Post-Quantum addresses</span>
           </a>
+          <a href="#stealthpq">StealthPQ</a>
           <a href="#pqsmsg">
             <span className="pq-highlight">Post-Quantum SMSG</span>
           </a>
@@ -339,7 +343,7 @@ export default function BlockchainSpecsPage() {
             <AddressDiagram />
             <div className="protocol-copy">
               <h3>
-                The address commits to a{" "}
+                A single-key address commits to a{" "}
                 <span className="pq-highlight">Post-Quantum</span> key.
               </h3>
               <p>
@@ -371,6 +375,30 @@ export default function BlockchainSpecsPage() {
             </div>
           </div>
           <div className="protocol-migration">
+            <ShieldCheck size={29} aria-hidden="true" />
+            <div>
+              <h3>
+                <span className="pq-highlight">Post-Quantum</span> multisig
+              </h3>
+              <p>
+                A multisig address commits to a policy that sets how many
+                signatures are needed to spend. For example, a 2-of-3 policy
+                lets any two of three key holders approve a payment. A policy
+                can use up to five distinct ML-DSA-44 keys.
+              </p>
+              <p>
+                On mainnet, multisig addresses can receive funds from block
+                9,759,120. Policies requiring one or two signatures can also
+                spend at that height. Policies requiring three to five
+                signatures can spend once proof of stake starts at block
+                9,780,000.
+              </p>
+              <Source href={`${consensus}#native-pq-multisig-custody`}>
+                Multisig policy and spending rules
+              </Source>
+            </div>
+          </div>
+          <div className="protocol-migration">
             <KeyRound size={29} />
             <div>
               <h3>Legacy coins need an explicit move.</h3>
@@ -394,11 +422,73 @@ export default function BlockchainSpecsPage() {
         </div>
       </section>
 
-      <section className="protocol-section" id="pqsmsg">
+      <section className="protocol-section" id="stealthpq">
+        <div className="container">
+          <div className="protocol-section-heading">
+            <p className="eyebrow">05 / REUSABLE RECEIVING CODES</p>
+            <h2>StealthPQ</h2>
+            <p>
+              Share one receiving code. Get a fresh{" "}
+              <span className="pq-highlight">Post-Quantum address</span> for
+              every XVG payment. StealthPQ is scheduled to activate on mainnet
+              at block 9,759,120, while proof of work continues.
+            </p>
+          </div>
+          <div className="protocol-two-column">
+            <div className="protocol-copy">
+              <h3>Register once, receive repeatedly.</h3>
+              <p>
+                Register a receiving code in Verge-Qt and wait for confirmation
+                before sharing it. Make a full wallet backup after registration
+                and before sharing. A recovery phrase alone cannot restore the
+                data your wallet uses to find payments.
+              </p>
+              <p>
+                StealthPQ uses ML-KEM-768 to establish a shared secret for each
+                payment and ML-DSA-44 to authorize spending. Your wallet finds
+                incoming payments as it syncs, even if it was offline when they
+                were sent. Destinations, amounts and later spends remain visible
+                on-chain.
+              </p>
+              <Source href={`${stealthGuide}#receive-and-send-in-verge-qt`}>
+                Set up StealthPQ in Verge-Qt
+              </Source>
+            </div>
+            <figure className="address-diagram">
+              <figcaption>ONE DONATION CODE, TWO PAYMENTS</figcaption>
+              <ol>
+                <li>
+                  <HeartHandshake size={22} aria-hidden="true" />
+                  <strong>Post one code on your donation page</strong>
+                  <small>
+                    Mainnet codes begin with <code>vergespqmain</code>
+                  </small>
+                </li>
+                <li>
+                  <Coins size={22} aria-hidden="true" />
+                  <strong>The first donor sends XVG</strong>
+                  <small>
+                    Their wallet creates a fresh <code>vergeqx1</code> address
+                  </small>
+                </li>
+                <li>
+                  <Coins size={22} aria-hidden="true" />
+                  <strong>The second donor uses the same code</strong>
+                  <small>
+                    Their wallet creates another <code>vergeqx1</code> address
+                  </small>
+                </li>
+              </ol>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="protocol-section protocol-surface" id="pqsmsg">
         <div className="container">
           <div className="protocol-section-heading">
             <p className="eyebrow">
-              05 / <span className="pq-highlight">Post-Quantum SMSG</span>
+              06 / <span className="pq-highlight">Post-Quantum SMSG</span>
             </p>
             <h2>Private messages. Public payment.</h2>
             <p>
@@ -469,7 +559,7 @@ export default function BlockchainSpecsPage() {
       <section className="protocol-section protocol-security" id="security">
         <div className="container">
           <div className="protocol-section-heading">
-            <p className="eyebrow">06 / SECURITY BOUNDARIES</p>
+            <p className="eyebrow">07 / SECURITY BOUNDARIES</p>
             <h2>Specific protections. Honest limits.</h2>
           </div>
           <div className="protocol-security-grid">
