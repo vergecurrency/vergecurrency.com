@@ -88,7 +88,7 @@ export default function BlockchainSpecsPage() {
           <a href="#pqsmsg">
             <span className="pq-highlight">Post-Quantum SMSG</span>
           </a>
-          <a href="#security">Security boundaries</a>
+          <a href="#security">Protocol summary</a>
         </div>
       </nav>
 
@@ -559,22 +559,28 @@ export default function BlockchainSpecsPage() {
       <section className="protocol-section protocol-security" id="security">
         <div className="container">
           <div className="protocol-section-heading">
-            <p className="eyebrow">07 / SECURITY BOUNDARIES</p>
-            <h2>Specific protections. Honest limits.</h2>
+            <p className="eyebrow">07 / PROTOCOL SUMMARY</p>
+            <h2>VergeQX at a glance</h2>
           </div>
           <div className="protocol-security-grid">
             <div>
-              <ShieldCheck size={28} />
-              <h3>What changes</h3>
+              <Network size={28} />
+              <h3>Staking and block production</h3>
               <ul>
                 <li>
-                  Public, stake-weighted selection replaces mining after
-                  activation.
+                  After proof-of-stake activation, the network selects block
+                  producers with a rule weighted by eligible stake.
                 </li>
                 <li>
-                  Blocks and checkpoint votes require both Schnorr and
-                  ML-DSA-44.
+                  Proof-of-stake blocks and checkpoint votes use both Schnorr
+                  and ML-DSA-44 signatures.
                 </li>
+              </ul>
+            </div>
+            <div>
+              <ShieldCheck size={28} />
+              <h3>Payments and messaging</h3>
+              <ul>
                 <li>
                   Native <span className="pq-highlight">Post-Quantum</span>{" "}
                   outputs authorize coin spends with ML-DSA-44.
@@ -586,34 +592,7 @@ export default function BlockchainSpecsPage() {
                 </li>
               </ul>
             </div>
-            <div>
-              <Network size={28} />
-              <h3>What it does not promise</h3>
-              <ul>
-                <li>
-                  Legacy outputs do not become quantum-resistant automatically.
-                </li>
-                <li>
-                  Publicly predictable producers can still face targeted denial
-                  of service.
-                </li>
-                <li>
-                  Cryptography does not eliminate stake concentration, outages,
-                  bugs or metadata exposure.
-                </li>
-                <li>
-                  Long-offline nodes need a recent trusted checkpoint; peers
-                  alone cannot supply that trust.
-                </li>
-              </ul>
-            </div>
           </div>
-          <p className="protocol-footnote">
-            This page summarizes the published Core design. It is not an
-            independent security audit, a live network status page or a
-            guarantee against every quantum attack. Consensus parameters and
-            formats in the implementation and specification are authoritative.
-          </p>
           <div className="protocol-reference-links">
             <External href={consensus} className="button button-primary">
               <BookOpen size={18} />
